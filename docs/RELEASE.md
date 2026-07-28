@@ -26,16 +26,33 @@ development checkout and its Git object database are never release inputs.
 5. Create the annotated `v0.1.0-beta.1` tag only after all release checks pass.
 6. Add only the private neutral-organization remote.
 
+The first publication must begin with exactly the single neutral root commit
+described above. After that first push, a release candidate may contain
+additional commits only when every additional commit is explicitly approved,
+descends from the clean root commit, contains only approved release-candidate
+changes, and uses the approved role identity. Every reachable commit must
+remain in this clean lineage. Inherited commits or objects must never be
+introduced.
+
 Creating an orphan branch in the inherited checkout is insufficient: retained
 objects, reflogs, configuration, and accidental ref publication can preserve
 the old identity-bearing history.
 
 ## Required verification
 
-Before any push:
+Before the first push:
 
 - confirm `git log --all` contains only the clean root commit and approved
-  role identity;
+  role identity.
+
+After every explicitly approved correction and before each later push:
+
+- confirm every reachable commit descends from the clean root commit, contains
+  only approved release-candidate changes, and uses the approved role identity;
+- confirm the reviewed release lineage has not been replaced or rewritten.
+
+Before every push:
+
 - confirm `git fsck --no-reflogs --unreachable` reports no inherited objects;
 - confirm `git remote -v` contains only the neutral private destination;
 - scan every tracked file and path for personal identifiers, local paths,
@@ -45,7 +62,7 @@ Before any push:
 - run the complete test registry and all required release checks; and
 - record the candidate tree, wheel, lock, SBOM, and test-evidence digests.
 
-After the first push, clone the private repository into another new directory
+After every push, clone the private repository into another new directory
 and repeat the history, privacy, package, and test checks. Confirm through
 GitHub repository settings that visibility is `private` before inviting
 collaborators or creating a release.

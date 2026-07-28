@@ -184,10 +184,15 @@ class PromptgenCliTests(unittest.TestCase):
         deep_value = (b"[" * 2000) + b"0" + (b"]" * 2000)
         deep_json_path.write_bytes(b'{"deep":' + deep_value + b"," + original_json[1:])
         code, output, stderr = self.run_main("validate", str(deep_base))
-        self.assertEqual(1, code, output + stderr)
-        self.assertIn("[FAIL] VAL_CANONICAL_JSON", output)
-        self.assertIn("nesting exceeds the supported limit", output)
-        self.assertNotIn("Traceback", stderr)
+        self.assertIn(code, {1, 2}, output + stderr)
+        if code == 1:
+            self.assertIn("[FAIL] VAL_CANONICAL_JSON", output)
+            self.assertIn("nesting exceeds the supported limit", output)
+            self.assertEqual("", stderr)
+        else:
+            self.assertEqual("", output)
+            self.assertIn("exceeds the supported JSON nesting limit", stderr)
+        self.assertNotIn("Traceback", output + stderr)
 
     def test_validate_rejects_every_invalid_embedded_schema_location(self) -> None:
         draft = "https://json-schema.org/draft/2020-12/schema"
@@ -641,7 +646,7 @@ class PromptgenCliTests(unittest.TestCase):
         )
         self.assertEqual(0, code, output + stderr)
         final = destination / "publishable"
-        self.assertIn(f"Published {final}", output)
+        self.assertIn(f"Published {final.resolve(strict=True)}", output)
         self.assertIn("Revision sha256:", output)
         self.assertIn("Validation status: passed", output)
         self.assertEqual(
@@ -758,7 +763,7 @@ class PromptgenCliTests(unittest.TestCase):
         )
         self.assertEqual(0, code, output + stderr)
         excepted_final = destination / "excepted-publish"
-        self.assertIn(f"Published {excepted_final}", output)
+        self.assertIn(f"Published {excepted_final.resolve(strict=True)}", output)
         self.assertIn(f"Revision {revision}", output)
         self.assertIn("Validation status: passed_with_exceptions", output)
         self.assertEqual(

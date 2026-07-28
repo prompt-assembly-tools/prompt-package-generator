@@ -41,7 +41,10 @@ class AtomicPublicationTests(unittest.TestCase):
 
         published = publish_package_directory(self.paths, self.destination)
 
-        self.assertEqual(self.destination / "release-candidate", published.directory)
+        expected_directory = (self.destination / "release-candidate").resolve(
+            strict=True
+        )
+        self.assertEqual(expected_directory, published.directory)
         self.assertEqual(
             {"release-candidate.json", "release-candidate.md"},
             {entry.name for entry in published.directory.iterdir()},

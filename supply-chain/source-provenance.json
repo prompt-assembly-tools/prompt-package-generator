@@ -210,7 +210,7 @@
     },
     {
       "path": "tests/test_cli.py",
-      "sha256": "924410d55be649c6aaa18251af99c8f55913299005b1aba98b38c0bbf6f32de9"
+      "sha256": "417f5f612f641abdc8a44b52fba51259f87f3c4dfc41752bca90606da6611314"
     },
     {
       "path": "tests/test_policy.py",
@@ -218,7 +218,7 @@
     },
     {
       "path": "tests/test_publication.py",
-      "sha256": "29a88ae807f12fd09819b4d51139fa069a1de0bf0d6f627dfb4c460c52c07ff0"
+      "sha256": "b48b41e57818106ea9cb5215522eb5db4cd4d98c86e4748012994f295e102b77"
     },
     {
       "path": "tests/test_registry.py",

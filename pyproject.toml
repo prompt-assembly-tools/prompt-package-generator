@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-package-generator"
+# PEP 440 spelling of the human-facing SemVer release 0.1.0-beta.1.
+version = "0.1.0b1"
+description = "Provider-neutral tooling for Prompt Package scaffolding, validation, assembly, receipts, and atomic publication"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Prompt Package Generator contributors" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "jsonschema[format-nongpl]>=4.23,<5",
+  "PyYAML>=6.0.2,<7",
+  "rfc8785>=0.1.4,<1",
+]
+
+[project.scripts]
+promptgen = "promptgen.cli:entrypoint"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+promptgen = ["data/*.json", "data/*.yaml"]
+
+[tool.unittest]
+start-directory = "tests"

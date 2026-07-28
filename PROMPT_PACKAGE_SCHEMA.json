@@ -1,0 +1,1613 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:prompt-package-generator:schema:0.1.0-beta.1",
+  "title": "Prompt Package Generator Beta 1 JSON component",
+  "description": "Provider-neutral typed companion to one Prompt Package Markdown artifact.",
+  "$comment": "JSON Schema validates structure. promptgen also performs semantic checks for filenames, digests, policy equality, traceability, one-objective scope, placeholders, and final evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "prompt_id",
+    "package_version",
+    "title",
+    "objective",
+    "markdown",
+    "input_digest",
+    "context",
+    "runtime",
+    "assembly",
+    "code_policy",
+    "traceability",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0-beta.1"
+    },
+    "prompt_id": {
+      "$ref": "#/$defs/promptId"
+    },
+    "package_version": {
+      "$ref": "#/$defs/semanticVersion"
+    },
+    "title": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "objective": {
+      "$ref": "#/$defs/nonEmptyString",
+      "description": "The package's one primary executable objective."
+    },
+    "markdown": {
+      "$ref": "#/$defs/markdownComponent"
+    },
+    "input_digest": {
+      "$ref": "#/$defs/inputDigest"
+    },
+    "context": {
+      "$ref": "#/$defs/context"
+    },
+    "runtime": {
+      "$ref": "#/$defs/runtime"
+    },
+    "assembly": {
+      "$ref": "#/$defs/assembly"
+    },
+    "code_policy": {
+      "$ref": "#/$defs/codePolicy"
+    },
+    "traceability": {
+      "$ref": "#/$defs/traceability"
+    },
+    "validation": {
+      "$ref": "#/$defs/validationPlan"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "runtime": {
+            "properties": {
+              "execution_mode": {
+                "const": "portable_logical"
+              }
+            },
+            "required": [
+              "execution_mode"
+            ]
+          }
+        },
+        "required": [
+          "runtime"
+        ]
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "properties": {
+              "provider": {
+                "type": "null"
+              },
+              "model": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "runtime": {
+            "properties": {
+              "execution_mode": {
+                "const": "provider_adapter"
+              }
+            },
+            "required": [
+              "execution_mode"
+            ]
+          }
+        },
+        "required": [
+          "runtime"
+        ]
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "properties": {
+              "provider": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "model": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "semanticVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "promptId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9]|[Ll][Pp][Tt][1-9])(?:\\.|$))[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$"
+    },
+    "semanticId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "jsonPointer": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:/(?:[^~/]|~0|~1)*)+$"
+    },
+    "jsonSchema": {
+      "oneOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "markdownComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filename",
+        "sha256",
+        "section_ids"
+      ],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?\\.md$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "section_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/semanticId"
+          },
+          "contains": {
+            "const": "SEC_OBJECTIVE"
+          }
+        }
+      }
+    },
+    "inputDigest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_id",
+        "approved",
+        "entries"
+      ],
+      "properties": {
+        "revision_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "approved": {
+          "type": "boolean"
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/digestEntry"
+          }
+        }
+      }
+    },
+    "digestEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "status",
+        "statement",
+        "source",
+        "user_approved"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "category": {
+          "enum": [
+            "AXIOM_GROUND_TRUTH",
+            "DOMAIN_FRAMING",
+            "ENVIRONMENT_CONTEXT",
+            "FEW_SHOT_EXAMPLE",
+            "NEGATIVE_CONSTRAINT",
+            "REASONING_DIRECTIVE"
+          ]
+        },
+        "status": {
+          "enum": [
+            "CONFIRMED",
+            "ASSUMPTION",
+            "UNKNOWN",
+            "UNRESOLVED",
+            "DECISION_REQUIRED"
+          ]
+        },
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "user_approved": {
+          "type": "boolean"
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "variables",
+        "examples",
+        "resources"
+      ],
+      "properties": {
+        "variables": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/semanticId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/variable"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/example"
+          }
+        },
+        "resources": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/semanticId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/resource"
+          }
+        }
+      }
+    },
+    "variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "description",
+        "required",
+        "source",
+        "sensitive"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean",
+            "object",
+            "array",
+            "json"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "source": {
+          "enum": [
+            "user",
+            "constant",
+            "runtime",
+            "environment",
+            "external"
+          ]
+        },
+        "sensitive": {
+          "type": "boolean"
+        },
+        "default": true
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "string"
+              }
+            },
+            "required": [
+              "type",
+              "default"
+            ]
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "integer"
+              }
+            },
+            "required": [
+              "type",
+              "default"
+            ]
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "number"
+              }
+            },
+            "required": [
+              "type",
+              "default"
+            ]
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "default"
+            ]
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "object"
+              }
+            },
+            "required": [
+              "type",
+              "default"
+            ]
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "array"
+              }
+            },
+            "required": [
+              "type",
+              "default"
+            ]
+          },
+          "then": {
+            "properties": {
+              "default": {
+                "type": "array"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "input",
+        "output"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "input": true,
+        "output": true,
+        "notes": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "location",
+        "sha256",
+        "required",
+        "data_classification"
+      ],
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "location": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "data_classification": {
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted",
+            "personal_data",
+            "secret"
+          ]
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution_mode",
+        "provider",
+        "model",
+        "parameters",
+        "tools",
+        "input_schema",
+        "output_schema",
+        "agent_budget"
+      ],
+      "properties": {
+        "execution_mode": {
+          "enum": [
+            "portable_logical",
+            "provider_adapter"
+          ]
+        },
+        "provider": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "tools": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/semanticId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/tool"
+          }
+        },
+        "input_schema": {
+          "$ref": "#/$defs/jsonSchema"
+        },
+        "output_schema": {
+          "$ref": "#/$defs/jsonSchema"
+        },
+        "agent_budget": {
+          "$ref": "#/$defs/agentBudget"
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "description",
+        "input_schema",
+        "permission",
+        "requires_user_approval"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "input_schema": {
+          "$ref": "#/$defs/jsonSchema"
+        },
+        "permission": {
+          "enum": [
+            "read_only",
+            "workspace_write",
+            "external_write",
+            "destructive"
+          ]
+        },
+        "requires_user_approval": {
+          "type": "boolean"
+        }
+      }
+    },
+    "agentBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_active_delegated",
+        "root_counts_toward_limit",
+        "max_active_total",
+        "root_only_delegation",
+        "atomic_reservation",
+        "release_after_confirmed_close",
+        "persistent_work_queue",
+        "max_attempts_per_item",
+        "max_no_progress_replacements"
+      ],
+      "properties": {
+        "max_active_delegated": {
+          "const": 8
+        },
+        "root_counts_toward_limit": {
+          "const": false
+        },
+        "max_active_total": {
+          "const": 9
+        },
+        "root_only_delegation": {
+          "const": true
+        },
+        "atomic_reservation": {
+          "const": true
+        },
+        "release_after_confirmed_close": {
+          "const": true
+        },
+        "persistent_work_queue": {
+          "const": true
+        },
+        "max_attempts_per_item": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_no_progress_replacements": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "assembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spec_version",
+        "instruction_source",
+        "structured_context_sources",
+        "input_schema_source",
+        "output_schema_source",
+        "tools_source",
+        "parameters_source",
+        "resources_source",
+        "placeholder_pattern",
+        "unresolved_placeholder_policy"
+      ],
+      "properties": {
+        "spec_version": {
+          "const": "0.1.0-beta.1"
+        },
+        "instruction_source": {
+          "const": "markdown"
+        },
+        "structured_context_sources": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "prefixItems": [
+            {
+              "const": "/objective"
+            },
+            {
+              "const": "/input_digest"
+            },
+            {
+              "const": "/context"
+            },
+            {
+              "const": "/runtime/agent_budget"
+            },
+            {
+              "const": "/code_policy"
+            },
+            {
+              "const": "/traceability/requirements"
+            }
+          ],
+          "items": false
+        },
+        "input_schema_source": {
+          "const": "/runtime/input_schema"
+        },
+        "output_schema_source": {
+          "const": "/runtime/output_schema"
+        },
+        "tools_source": {
+          "const": "/runtime/tools"
+        },
+        "parameters_source": {
+          "const": "/runtime/parameters"
+        },
+        "resources_source": {
+          "const": "/context/resources"
+        },
+        "placeholder_pattern": {
+          "const": "{{variable_id}}"
+        },
+        "unresolved_placeholder_policy": {
+          "const": "error"
+        }
+      }
+    },
+    "codePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "applicability_reason",
+        "policy_id",
+        "source",
+        "markdown_section_id",
+        "resolved"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "not_applicable",
+            "review_only",
+            "change_authorized"
+          ]
+        },
+        "applicability_reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "policy_id": {
+          "oneOf": [
+            {
+              "const": "CQP-001"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/codePolicySource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "markdown_section_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/semanticId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resolved": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/resolvedCodePolicy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "not_applicable"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "policy_id": {
+                "type": "null"
+              },
+              "source": {
+                "type": "null"
+              },
+              "markdown_section_id": {
+                "type": "null"
+              },
+              "resolved": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "review_only",
+                  "change_authorized"
+                ]
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "policy_id": {
+                "const": "CQP-001"
+              },
+              "source": {
+                "$ref": "#/$defs/codePolicySource"
+              },
+              "markdown_section_id": {
+                "const": "SEC_CODE_QUALITY"
+              },
+              "resolved": {
+                "$ref": "#/$defs/resolvedCodePolicy"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "codePolicySource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "const": "policies/code-quality-policy.yaml"
+        },
+        "version": {
+          "const": "1.0.0-beta.2"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "resolvedCodePolicy": {
+      "type": "object",
+      "minProperties": 1,
+      "required": [
+        "policy",
+        "clean_code"
+      ],
+      "properties": {
+        "policy": {
+          "type": "object",
+          "required": [
+            "id",
+            "version",
+            "source"
+          ],
+          "properties": {
+            "id": {
+              "const": "CQP-001"
+            },
+            "version": {
+              "const": "1.0.0-beta.2"
+            },
+            "source": {
+              "const": "policies/code-quality-policy.yaml"
+            }
+          }
+        },
+        "clean_code": {
+          "$ref": "#/$defs/cleanCodeStandard"
+        }
+      }
+    },
+    "cleanCodeStandard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "authority",
+        "mode_application",
+        "objective",
+        "core_rules",
+        "refactoring_rules",
+        "prohibited_practices",
+        "ai_context_efficiency",
+        "definition_of_done"
+      ],
+      "properties": {
+        "title": {
+          "const": "Clean Code Rules"
+        },
+        "authority": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "mode_application": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "change_authorized",
+            "review_only"
+          ],
+          "properties": {
+            "change_authorized": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "review_only": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        },
+        "objective": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "core_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "requirements"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^CC-[0-9]{2}$"
+              },
+              "name": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "requirements": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/nonEmptyString"
+                }
+              }
+            }
+          }
+        },
+        "refactoring_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "prohibited_practices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "ai_context_efficiency": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "definition_of_done": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      }
+    },
+    "traceability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirements"
+      ],
+      "properties": {
+        "requirements": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^REQ_[A-Za-z0-9_.:-]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/requirementTrace"
+          }
+        }
+      }
+    },
+    "requirementTrace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest_entry_ids",
+        "markdown_section_ids",
+        "json_pointers",
+        "assembly_channels",
+        "validation_check_ids"
+      ],
+      "properties": {
+        "digest_entry_ids": {
+          "$ref": "#/$defs/nonEmptySemanticIdArray"
+        },
+        "markdown_section_ids": {
+          "$ref": "#/$defs/nonEmptySemanticIdArray"
+        },
+        "json_pointers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/jsonPointer"
+          }
+        },
+        "assembly_channels": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "instructions",
+              "structured_context",
+              "input_schema",
+              "output_schema",
+              "tools",
+              "parameters",
+              "resources"
+            ]
+          }
+        },
+        "validation_check_ids": {
+          "$ref": "#/$defs/nonEmptySemanticIdArray"
+        }
+      }
+    },
+    "nonEmptySemanticIdArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/semanticId"
+      }
+    },
+    "exceptionEligibleCheckId": {
+      "enum": [
+        "VAL_COMPLETION",
+        "VAL_INPUT_DIGEST",
+        "VAL_TRACEABILITY"
+      ]
+    },
+    "validationPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_check_ids",
+        "exception_eligible_check_ids",
+        "exception_policy"
+      ],
+      "properties": {
+        "required_check_ids": {
+          "type": "array",
+          "minItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/semanticId"
+          },
+          "allOf": [
+            {
+              "contains": {
+                "const": "VAL_JSON_SCHEMA"
+              }
+            },
+            {
+              "contains": {
+                "const": "VAL_CANONICAL_JSON"
+              }
+            },
+            {
+              "contains": {
+                "const": "VAL_EMBEDDED_SCHEMAS"
+              }
+            },
+            {
+              "contains": {
+                "const": "VAL_MARKDOWN_HASH"
+              }
+            },
+            {
+              "contains": {
+                "const": "VAL_MARKDOWN_SECTIONS"
+              }
+            },
+            {
+              "contains": {
+                "const": "VAL_PAIR"
+              }
+            },
+            {
+              "contains": {
+                "const": "VAL_IDENTITY"
+              }
+            },
+            {
+              "contains": {
+                "const": "VAL_TRACEABILITY"
+              }
+            },
+            {
+              "contains": {
+                "const": "VAL_INPUT_DIGEST"
+              }
+            },
+            {
+              "contains": {
+                "const": "VAL_ASSEMBLY_POINTERS"
+              }
+            },
+            {
+              "contains": {
+                "const": "VAL_CODE_POLICY"
+              }
+            },
+            {
+              "contains": {
+                "const": "VAL_COMPLETION"
+              }
+            }
+          ]
+        },
+        "exception_eligible_check_ids": {
+          "const": [
+            "VAL_COMPLETION",
+            "VAL_INPUT_DIGEST",
+            "VAL_TRACEABILITY"
+          ]
+        },
+        "exception_policy": {
+          "const": "narrow_revision_bound_user_approved"
+        }
+      }
+    },
+    "assembledRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instructions",
+        "structured_context",
+        "input_schema",
+        "output_schema",
+        "tools",
+        "parameters",
+        "resources"
+      ],
+      "properties": {
+        "instructions": {
+          "type": "string"
+        },
+        "structured_context": {
+          "type": "object"
+        },
+        "input_schema": {
+          "$ref": "#/$defs/jsonSchema"
+        },
+        "output_schema": {
+          "$ref": "#/$defs/jsonSchema"
+        },
+        "tools": {
+          "type": "object"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "resources": {
+          "type": "object"
+        }
+      }
+    },
+    "validationReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt_version",
+        "created_at",
+        "prompt_id",
+        "markdown_sha256",
+        "json_sha256",
+        "input_digest_revision_id",
+        "package_revision_id",
+        "assembly_sha256",
+        "checks",
+        "exceptions",
+        "aggregate_status"
+      ],
+      "properties": {
+        "receipt_version": {
+          "const": "0.1.0-beta.1"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "prompt_id": {
+          "$ref": "#/$defs/promptId"
+        },
+        "markdown_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "json_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "input_digest_revision_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "package_revision_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "assembly_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/validationCheckResult"
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/validationException"
+          }
+        },
+        "aggregate_status": {
+          "enum": [
+            "passed",
+            "passed_with_exceptions",
+            "failed"
+          ]
+        }
+      }
+    },
+    "validationCheckResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed",
+            "excepted"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "exception_id": {
+          "$ref": "#/$defs/semanticId"
+        }
+      }
+    },
+    "validationException": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "check_id",
+        "package_revision_id",
+        "reason",
+        "scope",
+        "approved_by_role",
+        "approved_at",
+        "review_date",
+        "compensating_controls",
+        "residual_risk"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/semanticId"
+        },
+        "check_id": {
+          "$ref": "#/$defs/exceptionEligibleCheckId"
+        },
+        "package_revision_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "approved_by_role": {
+          "const": "user"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "review_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "compensating_controls": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "residual_risk": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "expertDecisionRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_version",
+        "prompt_id",
+        "selected_experts",
+        "rounds",
+        "decision",
+        "accepted_package_revision_id",
+        "adjudication"
+      ],
+      "properties": {
+        "record_version": {
+          "const": "0.1.0-beta.1"
+        },
+        "prompt_id": {
+          "$ref": "#/$defs/promptId"
+        },
+        "selected_experts": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/selectedExpert"
+          }
+        },
+        "rounds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/expertVoteRound"
+          }
+        },
+        "decision": {
+          "enum": [
+            "PANEL_APPROVED",
+            "USER_ADJUDICATED"
+          ]
+        },
+        "accepted_package_revision_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "adjudication": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/adjudication"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "PANEL_APPROVED"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "adjudication": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "USER_ADJUDICATED"
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "then": {
+            "properties": {
+              "adjudication": {
+                "$ref": "#/$defs/adjudication"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "selectedExpert": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seat_id",
+        "perspective",
+        "context_id"
+      ],
+      "properties": {
+        "seat_id": {
+          "type": "string",
+          "pattern": "^EXPERT_[1-4]$"
+        },
+        "perspective": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "context_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "expertVoteRound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "round_number",
+        "round_kind",
+        "package_revision_id",
+        "votes",
+        "unresolved_objection_ids"
+      ],
+      "properties": {
+        "round_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "round_kind": {
+          "enum": [
+            "ordinary",
+            "user_directed_revision"
+          ]
+        },
+        "package_revision_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "votes": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/expertVote"
+          }
+        },
+        "unresolved_objection_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/semanticId"
+          }
+        }
+      }
+    },
+    "expertVote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seat_id",
+        "package_revision_id",
+        "decision",
+        "unresolved_objection_ids",
+        "reason"
+      ],
+      "properties": {
+        "seat_id": {
+          "type": "string",
+          "pattern": "^EXPERT_[1-4]$"
+        },
+        "package_revision_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "decision": {
+          "enum": [
+            "APPROVE",
+            "OBJECT"
+          ]
+        },
+        "unresolved_objection_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/semanticId"
+          }
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "adjudication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "package_revision_id",
+        "accepted_objection_ids",
+        "user_decision",
+        "decided_at"
+      ],
+      "properties": {
+        "package_revision_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "accepted_objection_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/semanticId"
+          }
+        },
+        "user_decision": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "decided_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+# .gitignore for Prompt Package Generator
+# Place this file in the repository root, beside README.md and MASTER.md.
+
+# -----------------------------------------------------------------------------
+# Generated and scratch content
+# -----------------------------------------------------------------------------
+/Prompt Generation Results/
+/UpdateIdeas/
+
+# -----------------------------------------------------------------------------
+# Local AI-agent and assistant state
+# -----------------------------------------------------------------------------
+/.agents/
+/.claude/
+/.codex/
+/.cursor/
+
+# -----------------------------------------------------------------------------
+# Secrets and machine-local environment
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+/secrets/
+
+# -----------------------------------------------------------------------------
+# Operating-system metadata
+# -----------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# -----------------------------------------------------------------------------
+# Editor and IDE state
+# -----------------------------------------------------------------------------
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/*.code-snippets
+*.code-workspace
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.swp
+*.swo
+*~
+~$*
+
+# -----------------------------------------------------------------------------
+# Logs, backups, and temporary files
+# -----------------------------------------------------------------------------
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.rej
+.cache/
+tmp/
+temp/
+
+# -----------------------------------------------------------------------------
+# Common Python-generated files
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+
+# Prompt Package Generator output and local validation evidence
+.promptgen/
+receipts/
+assembled/
+
+# -----------------------------------------------------------------------------
+# Common Node.js-generated files
+# -----------------------------------------------------------------------------
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/cache/
+coverage/

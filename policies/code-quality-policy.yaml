@@ -1,0 +1,631 @@
+policy:
+  id: CQP-001
+  version: 1.0.0-beta.2
+  title: Prompt Package Generator code-quality policy
+  status: beta
+  source: policies/code-quality-policy.yaml
+  authority: This file is the single normative source for code-quality requirements embedded in generated Prompt Packages.
+
+integrity:
+  digest_algorithm: sha256
+  digest_format: "sha256:<64 lowercase hexadecimal characters>"
+  canonicalization: rfc8785
+  encoding: utf-8
+  digest_input: The complete parsed YAML document represented as a JSON-compatible value and serialized with RFC 8785.
+  self_reference_rule: The digest is recorded by the containing Prompt Package and is not inserted into this policy document.
+
+package_embedding:
+  json_field: code_policy
+  markdown_append:
+    section_id: SEC_CODE_QUALITY
+    position: end_of_prompt
+    content: complete_resolved_policy
+    applies_when:
+      - review_only
+      - change_authorized
+  required_fields:
+    - mode
+    - applicability_reason
+    - policy_id
+    - source
+    - markdown_section_id
+    - resolved
+  modes:
+    - not_applicable
+    - review_only
+    - change_authorized
+  invariants:
+    - For review_only or change_authorized, code_policy.policy_id equals code_policy.resolved.policy.id.
+    - For review_only or change_authorized, code_policy.source.path equals code_policy.resolved.policy.source.
+    - For review_only or change_authorized, code_policy.source.version equals code_policy.resolved.policy.version.
+    - For review_only or change_authorized, code_policy.source.sha256 is the canonical digest of code_policy.resolved.
+    - For review_only or change_authorized, code_policy.resolved is the complete parsed policy without omissions or overrides.
+    - For review_only or change_authorized, code_policy.markdown_section_id identifies the Markdown section that embeds the same resolved policy and source identity.
+    - For review_only or change_authorized, SEC_CODE_QUALITY is the final Markdown section so the complete policy, including clean_code, is appended at the end of the prompt.
+    - All supported initialization, validation, assembly, receipt, and publication operations use the bundled authoritative policy; custom overrides and package-local substitutes are prohibited.
+    - For not_applicable, policy_id, source, markdown_section_id, and resolved are null and applicability_reason explains why no code-quality policy applies.
+
+scope:
+  full_policy_triggers:
+    - source_code
+    - tests
+    - dependencies
+    - configuration
+    - infrastructure
+    - migrations
+    - deployment_artifacts
+  change_authorized:
+    behavior: Apply the complete policy to implementation and retained evidence.
+  review_only:
+    behavior: Assess compliance and recommend missing work without implementing changes until the user approves a change scope.
+
+clean_code:
+  title: Clean Code Rules
+  authority: These user-approved rules are mandatory for every code-related Prompt Package.
+  mode_application:
+    change_authorized: Implemented or modified code must adhere to every applicable rule below.
+    review_only: Assess the code against every applicable rule below and report deviations without modifying the code.
+  objective:
+    - Write code that is correct, simple, readable, maintainable, and easy for both humans and AI agents to understand.
+    - Prefer clarity and reduced complexity over cleverness, abstraction for its own sake, or premature optimization.
+  core_rules:
+    - id: CC-01
+      name: Preserve behaviour
+      requirements:
+        - Do not change existing functionality unless the change is explicitly required.
+        - Before refactoring, identify and test the behaviour that must remain.
+    - id: CC-02
+      name: Keep code simple
+      requirements:
+        - Use the simplest design that correctly satisfies the requirements.
+        - Remove unnecessary layers, indirection, configuration, generalization, and duplication.
+        - Do not add speculative features or abstractions.
+    - id: CC-03
+      name: Use clear names
+      requirements:
+        - Names must reveal purpose, meaning, and scope.
+        - Use consistent terminology for the same concept.
+        - Avoid vague names such as data, item, manager, helper, temp, or misc unless they are genuinely precise.
+        - Avoid unexplained abbreviations and misleading names.
+    - id: CC-04
+      name: Write small, focused units
+      requirements:
+        - Each function, class, module, and file should have one clear responsibility.
+        - A function should perform one coherent operation at one level of abstraction.
+        - Split code when separate responsibilities can be named clearly.
+        - Do not split code merely to make files or functions artificially short.
+    - id: CC-05
+      name: Make control flow obvious
+      requirements:
+        - Prefer early returns and guard clauses over deeply nested conditionals.
+        - Minimize branching, hidden state changes, and tangled execution paths.
+        - Keep related logic together and arrange code in a natural reading order.
+    - id: CC-06
+      name: Control function inputs and side effects
+      requirements:
+        - Keep parameter lists short and meaningful.
+        - Prefer explicit inputs and outputs over hidden global state.
+        - Avoid Boolean parameters when they cause a function to perform substantially different operations.
+        - Make mutations and side effects visible and predictable.
+    - id: CC-07
+      name: Avoid duplication
+      requirements:
+        - Maintain one authoritative representation of each rule, constant, algorithm, or concept.
+        - Remove duplicated knowledge, not merely repeated syntax.
+        - Do not create an abstraction until the shared concept is stable and clearly understood.
+    - id: CC-08
+      name: Use comments sparingly
+      requirements:
+        - Make the code explain what it does.
+        - Use comments to explain intent, constraints, risks, rationale, or non-obvious external requirements.
+        - Do not use comments to restate code, excuse confusing design, preserve dead code, or maintain change histories.
+        - Keep all comments accurate.
+    - id: CC-09
+      name: Handle errors explicitly
+      requirements:
+        - Detect failures close to their source.
+        - Provide useful error messages with relevant context.
+        - Do not silently ignore errors.
+        - Do not use exceptions for ordinary control flow.
+        - Clean up partial work and leave the system in a valid state after failure.
+    - id: CC-10
+      name: Protect boundaries
+      requirements:
+        - Validate untrusted input at system boundaries.
+        - Isolate databases, files, networks, frameworks, external APIs, and operating-system dependencies behind clear interfaces.
+        - Convert external representations into stable internal types.
+        - Do not allow third-party details to spread throughout the codebase.
+    - id: CC-11
+      name: Represent the domain clearly
+      requirements:
+        - Use types and structures that express valid states and business concepts.
+        - Enforce invariants near the data or behaviour they govern.
+        - Avoid primitive obsession, loosely structured dictionaries, and ambiguous string values where stronger types improve clarity.
+    - id: CC-12
+      name: Keep dependencies intentional
+      requirements:
+        - Depend on stable abstractions where this reduces coupling.
+        - Avoid circular dependencies.
+        - Do not introduce a library, framework, pattern, or service without a clear benefit.
+        - Remove unused dependencies and imports.
+    - id: CC-13
+      name: Keep files coherent
+      requirements:
+        - Each file should have a clear purpose.
+        - Keep closely related code together.
+        - Separate unrelated responsibilities.
+        - Avoid catch-all files and folders such as utils, helpers, or common unless their contents form a genuine, well-defined concept.
+    - id: CC-14
+      name: Remove clutter
+      requirements:
+        - Delete dead code, obsolete comments, unused variables, abandoned implementations, duplicate files, and temporary diagnostics.
+        - Rely on version control rather than commented-out code or filenames such as old, new, final, or backup.
+        - Keep generated files, caches, logs, and local artifacts out of version control unless they are intentionally required.
+    - id: CC-15
+      name: Write clean tests
+      requirements:
+        - Test observable behaviour rather than private implementation details.
+        - Keep tests readable, independent, repeatable, and self-validating.
+        - Cover normal, boundary, invalid, failure, and regression cases.
+        - Add a permanent regression test for every corrected defect.
+        - Do not weaken tests merely to make them pass.
+  refactoring_rules:
+    - Read and understand the affected code before changing it.
+    - Identify the behaviour that must be preserved.
+    - Establish tests for that behaviour.
+    - Make one coherent change at a time.
+    - Keep the code working after each change.
+    - Remove duplication, unclear names, unnecessary layers, tangled control flow, weak boundaries, and obsolete material.
+    - Run the relevant tests and static checks after each meaningful change.
+    - Review the final diff for accidental complexity or unrelated edits.
+    - Update documentation, imports, paths, configuration, and tests affected by the change.
+    - Stop when the code is clear and sufficient; do not continue refactoring without a concrete benefit.
+  prohibited_practices:
+    - Change behaviour unintentionally.
+    - Optimize performance without evidence or a requirement.
+    - Introduce speculative abstractions.
+    - Create unnecessary wrapper functions or pass-through layers.
+    - Hide important behaviour behind vague names.
+    - Duplicate rules or sources of truth.
+    - Use comments as a substitute for clear code.
+    - Suppress warnings or errors without justification.
+    - Retain dead, commented-out, or obsolete code.
+    - Mix unrelated changes in one modification.
+    - Add dependencies for trivial functionality.
+    - Produce large formatting-only diffs alongside functional changes.
+    - Sacrifice readability merely to reduce line count or token count.
+  ai_context_efficiency:
+    - Keep instructions and source files concise without removing necessary meaning.
+    - Remove repetition and non-authoritative copies of information.
+    - Place relevant instructions near the code they govern.
+    - Use predictable names and repository locations.
+    - Keep modules focused so an agent can understand them without loading unrelated files.
+    - Prefer explicit interfaces and local reasoning over hidden conventions.
+    - Maintain one authoritative source for each requirement or rule.
+    - Do not compress code into dense or cryptic forms merely to save tokens.
+  definition_of_done:
+    - Required behaviour is preserved and tested.
+    - Names and structure communicate intent.
+    - Responsibilities and boundaries are clear.
+    - Duplication and unnecessary complexity are removed.
+    - Errors and invalid states are handled safely.
+    - Tests and static checks pass.
+    - No temporary, obsolete, or unrelated material remains.
+    - Documentation and references are accurate.
+    - The final implementation is no more complex than the problem requires.
+
+objective: Implement a traceable test suite that detects functional defects, regressions, security vulnerabilities, privacy failures, data-integrity problems, integration faults, and operational weaknesses.
+
+release_standard: No known unaccepted defects or vulnerabilities within the defined requirements, supported environments, threat model, and privacy scope.
+
+adoption:
+  existing_codebase:
+    - Bring every existing test into the complete per-test metadata contract on first application.
+    - Store metadata in one machine-readable central test registry keyed by stable test_id.
+    - Link every registry entry to its executable test or retained manual-test procedure.
+    - Maintain and grow the suite with every future authorized codebase change.
+  identity:
+    ownership_values: Use stable role or execution-context identifiers, never personal names, usernames, or email addresses.
+    role_id_pattern: "^ROLE-[A-Z0-9][A-Z0-9._-]*$"
+    context_id_pattern: "^CTX-[A-Z0-9][A-Z0-9._-]*$"
+
+applicability:
+  required_statuses:
+    - applicable
+    - not_applicable
+  rules:
+    - Assess every test-category ID in test_taxonomy exactly once.
+    - Every applicable category names at least one stable test_id in the central registry.
+    - Every not_applicable category names one stable exclusion_id.
+    - A shared exclusion may cover multiple category IDs only when one rationale and one review decision genuinely apply to every listed category.
+  exclusion_contract:
+    required_fields:
+      - exclusion_id
+      - category_ids
+      - reason
+      - role_owner
+      - review_date
+      - independent_review
+      - user_approval
+    independent_review:
+      required_fields:
+        - reviewer
+        - status
+        - evidence_ids
+      required_status: approved
+    user_approval:
+      required_fields:
+        - status
+        - evidence_id
+      required_status: approved
+
+reviewer_gate:
+  id: GATE-INDEPENDENT-ADVERSARIAL-REVIEW
+  applies_to: Every authorized codebase change.
+  requirements:
+    - Assign at least one fresh, read-only adversarial reviewer that did not implement the change.
+    - Review the complete change set and all retained implementation and validation evidence.
+    - Make the reviewer's findings, feedback, and recommendations visible to the user.
+    - Block completion until every finding is corrected or explicitly accepted by the user as a documented exception.
+    - Send every material correction through independent re-review.
+    - For R2 Material and R3 Critical work, use a different model family when available and add applicable security, privacy, architecture, operations, or domain specialists.
+  independence:
+    implementer_must_differ_from_reviewer: true
+    reviewer_must_be_fresh: true
+    reviewer_is_read_only: true
+    panel_agents_may_delegate: false
+  finding_dispositions:
+    - corrected
+    - user_accepted_exception
+  completion_blocked_by_open_finding: true
+
+test_taxonomy:
+  groups:
+    TCG-FUNCTIONAL:
+      name: Functional
+      categories:
+        TC-FUNCTIONAL-UNIT:
+          name: Unit
+          description: Verifies one small behavioural unit in isolation.
+        TC-FUNCTIONAL-COMPONENT:
+          name: Component
+          description: Verifies a module or subsystem while substituting external dependencies where appropriate.
+        TC-FUNCTIONAL-CONTRACT:
+          name: Contract
+          description: Verifies an API, message, file format, or module boundary against its defined contract.
+        TC-FUNCTIONAL-INTEGRATION:
+          name: Integration
+          description: Verifies communication between real components, services, databases, queues, files, or APIs.
+        TC-FUNCTIONAL-SYSTEM:
+          name: System
+          description: Verifies the fully assembled, production-configured system.
+        TC-FUNCTIONAL-END-TO-END:
+          name: End-to-end
+          description: Verifies a complete user workflow across all relevant layers.
+        TC-FUNCTIONAL-ACCEPTANCE:
+          name: Acceptance
+          description: Verifies an approved user, business, or domain requirement.
+        TC-FUNCTIONAL-REGRESSION:
+          name: Regression
+          description: Permanently reproduces a corrected defect and prevents recurrence.
+        TC-FUNCTIONAL-SMOKE:
+          name: Smoke
+          description: Rapidly verifies that a build or deployment starts and its essential functions work.
+
+    TCG-BEHAVIOUR-ROBUSTNESS:
+      name: Behaviour and Robustness
+      categories:
+        TC-BEHAVIOUR-POSITIVE:
+          name: Positive
+          description: Verifies normal behaviour for valid input and state.
+        TC-BEHAVIOUR-NEGATIVE:
+          name: Negative
+          description: Verifies safe rejection of invalid, malformed, unauthorized, or prohibited actions.
+        TC-BEHAVIOUR-BOUNDARY:
+          name: Boundary
+          description: Tests limits and values immediately below, at, and above them.
+        TC-BEHAVIOUR-ERROR-PATH:
+          name: Error-path
+          description: Verifies errors, exceptions, diagnostics, cleanup, and recovery.
+        TC-BEHAVIOUR-STATE-TRANSITION:
+          name: State-transition
+          description: Verifies valid and invalid transitions between states.
+        TC-BEHAVIOUR-INVARIANT:
+          name: Invariant
+          description: Verifies conditions that must always remain true.
+        TC-BEHAVIOUR-PROPERTY-BASED:
+          name: Property-based
+          description: Generates many inputs and verifies general behavioural properties.
+        TC-BEHAVIOUR-FUZZ:
+          name: Fuzz
+          description: Uses malformed, random, oversized, truncated, nested, or adversarial inputs.
+        TC-BEHAVIOUR-MUTATION:
+          name: Mutation
+          description: Alters program logic and verifies that the suite detects meaningful changes.
+
+    TCG-DATA-PERSISTENCE:
+      name: Data and Persistence
+      categories:
+        TC-DATA-PERSISTENCE:
+          name: Persistence
+          description: Verifies creation, retrieval, update, deletion, transactions, integrity, and rollback.
+        TC-DATA-MIGRATION:
+          name: Migration
+          description: Verifies upgrades from every supported prior schema or data version.
+        TC-DATA-MIGRATION-ROLLBACK:
+          name: Migration rollback
+          description: Verifies reversal or safe forward recovery after migration failure.
+        TC-DATA-BACKUP-RESTORE:
+          name: Backup and restore
+          description: Verifies backup completeness, security, usability, and restoration.
+        TC-DATA-CORRUPTION:
+          name: Data corruption
+          description: Verifies detection, containment, reporting, and recovery from corrupted or incomplete data.
+
+    TCG-CONCURRENCY-DISTRIBUTED:
+      name: Concurrency and Distributed Behaviour
+      categories:
+        TC-CONCURRENCY:
+          name: Concurrency
+          description: Verifies simultaneous reads, writes, updates, requests, and cancellations.
+        TC-CONCURRENCY-RACE-CONDITION:
+          name: Race condition
+          description: Uses repeated or randomized timing to detect unsafe interleavings.
+        TC-CONCURRENCY-ORDERING-DUPLICATION:
+          name: Ordering and duplication
+          description: Verifies delayed, duplicated, missing, and out-of-order events or messages.
+        TC-CONCURRENCY-IDEMPOTENCY:
+          name: Idempotency
+          description: Verifies that repeated operations do not create unintended additional effects.
+        TC-CONCURRENCY-PARTITION-CONSISTENCY:
+          name: Partition and consistency
+          description: Verifies network partitions, stale caches, delayed replication, and consistency windows.
+
+    TCG-PERFORMANCE-OPERATIONS:
+      name: Performance and Operations
+      categories:
+        TC-OPERATIONS-PERFORMANCE:
+          name: Performance
+          description: Measures latency, throughput, resource use, and defined performance limits.
+        TC-OPERATIONS-LOAD:
+          name: Load
+          description: Verifies expected and peak operating loads.
+        TC-OPERATIONS-STRESS:
+          name: Stress
+          description: Exceeds expected capacity to identify failure limits and failure modes.
+        TC-OPERATIONS-SOAK:
+          name: Soak
+          description: Runs sustained load to detect leaks, degradation, or resource exhaustion.
+        TC-OPERATIONS-RESOURCE-LIMIT:
+          name: Resource limit
+          description: Verifies safe behaviour under constrained CPU, memory, disk, threads, connections, or queue capacity.
+        TC-OPERATIONS-FAULT-INJECTION:
+          name: Fault injection
+          description: Introduces dependency failures, timeouts, latency, process termination, and unavailable resources.
+        TC-OPERATIONS-RECOVERY:
+          name: Recovery
+          description: Verifies restoration of correct service and data after failure.
+        TC-OPERATIONS-DEPLOYMENT:
+          name: Deployment
+          description: Verifies installation, configuration, startup, shutdown, upgrade, rollback, and partial deployment.
+        TC-OPERATIONS-COMPATIBILITY:
+          name: Compatibility
+          description: Verifies supported platforms, runtimes, browsers, devices, versions, locales, encodings, and time zones.
+
+    TCG-SECURITY:
+      name: Security
+      categories:
+        TC-SECURITY-AUTHENTICATION:
+          name: Authentication
+          description: Verifies login, logout, credentials, recovery, MFA, lockout, and enumeration resistance.
+        TC-SECURITY-SESSION-MANAGEMENT:
+          name: Session management
+          description: Verifies session creation, expiry, timeout, revocation, rotation, and token-theft resistance.
+        TC-SECURITY-AUTHORIZATION:
+          name: Authorization
+          description: Verifies denial of unauthenticated, unauthorized, cross-role, and cross-user access.
+        TC-SECURITY-TENANT-ISOLATION:
+          name: Tenant isolation
+          description: Verifies that one tenant or account cannot access another's data or operations.
+        TC-SECURITY-INJECTION-PARSER:
+          name: Injection and parser security
+          description: Tests interpreter injection, traversal, deserialization, file handling, malformed requests, and output encoding.
+        TC-SECURITY-BUSINESS-LOGIC-ABUSE:
+          name: Business-logic abuse
+          description: Attempts workflow bypass, replay, protected-value manipulation, approval bypass, sequencing abuse, and race exploitation.
+        TC-SECURITY-CRYPTOGRAPHY:
+          name: Cryptography
+          description: Verifies algorithms, key handling, randomness, certificate validation, encryption, signing, rotation, and safe failure.
+        TC-SECURITY-SECRETS-EXPOSURE:
+          name: Secrets exposure
+          description: Verifies that secrets do not appear in source, builds, logs, errors, telemetry, storage, or clients.
+        TC-SECURITY-CONFIGURATION:
+          name: Security configuration
+          description: Verifies secure defaults, permissions, headers, network access, cloud resources, containers, and infrastructure.
+        TC-SECURITY-SUPPLY-CHAIN:
+          name: Supply chain
+          description: Verifies dependency vulnerabilities, provenance, integrity, version pinning, transitive packages, build permissions, and SBOMs.
+        TC-SECURITY-AUDIT-DETECTION:
+          name: Audit and detection
+          description: Verifies security-event recording, protection, correlation, alerting, and absence of prohibited sensitive data.
+        TC-SECURITY-PENETRATION:
+          name: Penetration
+          description: Uses independent adversarial testing to identify weaknesses missed by automated checks.
+
+    TCG-PRIVACY:
+      name: Privacy
+      categories:
+        TC-PRIVACY-DATA-INVENTORY-LIFECYCLE:
+          name: Data inventory and lifecycle
+          description: Verifies where personal data is collected, copied, processed, transmitted, stored, and deleted.
+        TC-PRIVACY-DATA-MINIMIZATION:
+          name: Data minimization
+          description: Verifies that only necessary data is collected and retained.
+        TC-PRIVACY-PURPOSE-LIMITATION:
+          name: Purpose limitation
+          description: Verifies that data is used only for approved purposes.
+        TC-PRIVACY-CONSENT-DEFAULTS:
+          name: Consent and defaults
+          description: Verifies consent, refusal, withdrawal, expiry, version changes, downstream enforcement, and privacy-preserving defaults.
+        TC-PRIVACY-ACCESS-CORRECTION-EXPORT:
+          name: Access, correction, and export
+          description: Verifies authorized personal-data access, correction, and export while preventing access by others.
+        TC-PRIVACY-DELETION:
+          name: Deletion
+          description: Verifies deletion from databases, replicas, caches, indexes, queues, analytics, derived records, and downstream processors.
+        TC-PRIVACY-RETENTION:
+          name: Retention
+          description: Verifies retention periods, expiry, holds, deletion jobs, retries, and backup handling.
+        TC-PRIVACY-LOGGING-ANALYTICS:
+          name: Logging and analytics privacy
+          description: Verifies that logs, diagnostics, telemetry, and analytics exclude unnecessary sensitive data.
+        TC-PRIVACY-DE-IDENTIFICATION:
+          name: De-identification
+          description: Verifies that anonymous, aggregated, or pseudonymous data cannot reasonably be re-identified.
+        TC-PRIVACY-TEST-DATA:
+          name: Test-data privacy
+          description: Verifies that test environments use synthetic or properly protected data and do not expose production information.
+
+    TCG-STATIC-REVIEW:
+      name: Static and Review-Based Verification
+      categories:
+        TC-STATIC-COMPILE-TYPE:
+          name: Compile and type checking
+          description: Detects invalid types, interfaces, references, and operations.
+        TC-STATIC-LINTING:
+          name: Linting
+          description: Detects suspicious, inconsistent, or defect-prone constructs.
+        TC-STATIC-SECURITY-ANALYSIS:
+          name: Static security analysis
+          description: Detects insecure data flows, dangerous APIs, and vulnerability patterns.
+        TC-STATIC-SECRET-SCANNING:
+          name: Secret scanning
+          description: Detects credentials, keys, tokens, and similar sensitive values.
+        TC-STATIC-DEPENDENCY-SCANNING:
+          name: Dependency scanning
+          description: Detects vulnerable, prohibited, obsolete, or unexpected packages.
+        TC-STATIC-CONFIGURATION-SCANNING:
+          name: Configuration scanning
+          description: Detects insecure cloud, container, network, deployment, and infrastructure settings.
+        TC-STATIC-MANUAL-CODE-REVIEW:
+          name: Manual code review
+          description: Reviews correctness, maintainability, security, privacy, and architecture.
+        TC-STATIC-THREAT-MODEL-REVIEW:
+          name: Threat-model review
+          description: Reviews assets, attackers, entry points, trust boundaries, abuse cases, and mitigations.
+        TC-STATIC-PRIVACY-REVIEW:
+          name: Privacy review
+          description: Reviews the necessity, proportionality, traceability, and control of personal-data processing.
+
+per_test_contract:
+  all_groups_and_fields_required: true
+  additional_groups_or_fields_allowed: false
+  not_applicable_value:
+    shape:
+      status: not_applicable
+      reason: A non-empty field-specific justification.
+    rule: Use this object only when a field genuinely does not apply; never omit the field.
+  groups:
+    identity:
+      fields:
+        test_id: stable_test_id
+        title: non_empty_string
+        objective: non_empty_string
+    traceability:
+      fields:
+        requirement_ids: unique_stable_id_list
+        defect_or_incident_ids: unique_stable_id_list
+        threat_ids: unique_stable_id_list
+        privacy_risk_ids: unique_stable_id_list
+        control_ids: unique_stable_id_list
+    classification:
+      fields:
+        test_types: unique_test_category_id_list
+        test_layer: non_empty_string
+        priority: non_empty_string
+        severity_if_failed: non_empty_string
+        execution_mode:
+          enum:
+            - automated
+            - manual
+    ownership:
+      fields:
+        author: role_or_context_id
+        responsible_owner: role_or_context_id
+        reviewer: role_or_context_id
+    scope:
+      fields:
+        component: non_empty_string
+        included_behaviour: string_list_or_not_applicable
+        exclusions: string_list_or_not_applicable
+        supported_versions: string_list_or_not_applicable
+        supported_platforms: string_list_or_not_applicable
+    preconditions:
+      fields:
+        initial_state: string_or_not_applicable
+        dependencies: string_list_or_not_applicable
+        identity_and_permissions: string_list_or_not_applicable
+        configuration: string_list_or_not_applicable
+        feature_flags: string_list_or_not_applicable
+    test_data:
+      fields:
+        inputs: string_list_or_not_applicable
+        generation_method: string_or_not_applicable
+        source:
+          enum:
+            - synthetic
+            - generated
+            - anonymized
+            - approved_real
+        classification: non_empty_string
+        boundary_values: string_list_or_not_applicable
+        retention_and_cleanup: string_or_not_applicable
+    execution:
+      fields:
+        steps: non_empty_string_list
+        concurrency: string_or_not_applicable
+        timing_and_timeouts: string_or_not_applicable
+        random_seed: integer_or_not_applicable
+        repetition_count: positive_integer
+    oracle:
+      fields:
+        expected_outputs: string_list_or_not_applicable
+        expected_state_changes: string_list_or_not_applicable
+        required_invariants: string_list_or_not_applicable
+        prohibited_side_effects: string_list_or_not_applicable
+        expected_logs_events_and_alerts: string_list_or_not_applicable
+        expected_failure_mode: string_or_not_applicable
+    environment:
+      fields:
+        code_version: non_empty_string
+        dependency_versions: string_list_or_not_applicable
+        schema_version: string_or_not_applicable
+        infrastructure_configuration: string_or_not_applicable
+    quality:
+      fields:
+        independent: boolean
+        repeatable: boolean
+        self_validating: boolean
+        maximum_duration: string_or_not_applicable
+        resource_limits: string_list_or_not_applicable
+        required_failure_diagnostics: string_list_or_not_applicable
+    cleanup:
+      fields:
+        cleanup_steps: string_list_or_not_applicable
+        cleanup_verification: string_or_not_applicable
+    operation:
+      fields:
+        execution_trigger: non_empty_string
+        pipeline_stage: non_empty_string
+        evidence_retained: non_empty_string_list
+        failure_owner: role_or_context_id
+        blocks_merge: boolean
+        blocks_release: boolean
+        blocks_deployment: boolean
+    exception:
+      fields:
+        waiver_reason: non_empty_string_or_not_applicable
+        compensating_controls: non_empty_string_list_or_not_applicable
+        accountable_owner: role_or_context_id_or_not_applicable
+        expiry_date: iso_date_or_not_applicable
+      rule: Either all four fields describe one active waiver or all four use justified not_applicable objects.

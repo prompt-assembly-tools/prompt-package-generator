@@ -1,0 +1,834 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:prompt-package-generator:test-registry:1.0.0",
+  "title": "Code-quality test registry",
+  "description": "Structural contract for the central registry governed by policies/code-quality-policy.yaml. Policy-aware validation must additionally require the exact taxonomy key set and resolve all cross-record IDs.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "policy",
+    "ownership",
+    "category_applicability",
+    "exclusions",
+    "tests"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "registry_id": {
+      "type": "string",
+      "pattern": "^REGISTRY-[A-Z0-9][A-Z0-9._-]*$"
+    },
+    "policy": {
+      "$ref": "#/$defs/policyReference"
+    },
+    "ownership": {
+      "type": "object",
+      "required": [
+        "registry_owner",
+        "registry_reviewer"
+      ],
+      "properties": {
+        "registry_owner": {
+          "$ref": "#/$defs/roleOrContextId"
+        },
+        "registry_reviewer": {
+          "$ref": "#/$defs/roleOrContextId"
+        }
+      },
+      "additionalProperties": false
+    },
+    "category_applicability": {
+      "type": "object",
+      "minProperties": 68,
+      "maxProperties": 68,
+      "propertyNames": {
+        "$ref": "#/$defs/testCategoryId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/categoryDisposition"
+      }
+    },
+    "exclusions": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/exclusionId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/categoryExclusion"
+      }
+    },
+    "tests": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/testId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/testDefinition"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": ".*\\S.*"
+    },
+    "stableId": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9][A-Z0-9._-]*)+$"
+    },
+    "stableIdList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stableId"
+      },
+      "uniqueItems": true
+    },
+    "nonEmptyStableIdList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/stableId"
+      },
+      "uniqueItems": true
+    },
+    "testId": {
+      "type": "string",
+      "pattern": "^TEST-[A-Z0-9][A-Z0-9._-]*$"
+    },
+    "testIdList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/testId"
+      },
+      "uniqueItems": true
+    },
+    "testCategoryId": {
+      "type": "string",
+      "pattern": "^TC-[A-Z0-9][A-Z0-9-]*$"
+    },
+    "testCategoryIdList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/testCategoryId"
+      },
+      "uniqueItems": true
+    },
+    "exclusionId": {
+      "type": "string",
+      "pattern": "^EXCLUSION-[A-Z0-9][A-Z0-9._-]*$"
+    },
+    "roleOrContextId": {
+      "type": "string",
+      "pattern": "^(ROLE|CTX)-[A-Z0-9][A-Z0-9._-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "notApplicable": {
+      "type": "object",
+      "required": [
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "const": "not_applicable"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "nonEmptyStringList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "stringOrNotApplicable": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        {
+          "$ref": "#/$defs/notApplicable"
+        }
+      ]
+    },
+    "stringListOrNotApplicable": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/stringList"
+        },
+        {
+          "$ref": "#/$defs/notApplicable"
+        }
+      ]
+    },
+    "nonEmptyStringListOrNotApplicable": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        {
+          "$ref": "#/$defs/notApplicable"
+        }
+      ]
+    },
+    "integerOrNotApplicable": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "$ref": "#/$defs/notApplicable"
+        }
+      ]
+    },
+    "roleOrContextIdOrNotApplicable": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/roleOrContextId"
+        },
+        {
+          "$ref": "#/$defs/notApplicable"
+        }
+      ]
+    },
+    "dateOrNotApplicable": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "$ref": "#/$defs/notApplicable"
+        }
+      ]
+    },
+    "policyReference": {
+      "type": "object",
+      "required": [
+        "source",
+        "policy_id",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "source": {
+          "const": "policies/code-quality-policy.yaml"
+        },
+        "policy_id": {
+          "const": "CQP-001"
+        },
+        "version": {
+          "const": "1.0.0-beta.2"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "additionalProperties": false
+    },
+    "categoryDisposition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "test_ids"
+          ],
+          "properties": {
+            "status": {
+              "const": "applicable"
+            },
+            "test_ids": {
+              "$ref": "#/$defs/testIdList"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "exclusion_id"
+          ],
+          "properties": {
+            "status": {
+              "const": "not_applicable"
+            },
+            "exclusion_id": {
+              "$ref": "#/$defs/exclusionId"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "categoryExclusion": {
+      "type": "object",
+      "required": [
+        "exclusion_id",
+        "category_ids",
+        "reason",
+        "role_owner",
+        "review_date",
+        "independent_review",
+        "user_approval"
+      ],
+      "properties": {
+        "exclusion_id": {
+          "$ref": "#/$defs/exclusionId"
+        },
+        "category_ids": {
+          "$ref": "#/$defs/testCategoryIdList"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "role_owner": {
+          "$ref": "#/$defs/roleOrContextId"
+        },
+        "review_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "independent_review": {
+          "type": "object",
+          "required": [
+            "reviewer",
+            "status",
+            "evidence_ids"
+          ],
+          "properties": {
+            "reviewer": {
+              "$ref": "#/$defs/roleOrContextId"
+            },
+            "status": {
+              "const": "approved"
+            },
+            "evidence_ids": {
+              "$ref": "#/$defs/nonEmptyStableIdList"
+            }
+          },
+          "additionalProperties": false
+        },
+        "user_approval": {
+          "type": "object",
+          "required": [
+            "status",
+            "evidence_id"
+          ],
+          "properties": {
+            "status": {
+              "const": "approved"
+            },
+            "evidence_id": {
+              "$ref": "#/$defs/stableId"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "testDefinition": {
+      "type": "object",
+      "required": [
+        "identity",
+        "traceability",
+        "classification",
+        "ownership",
+        "scope",
+        "preconditions",
+        "test_data",
+        "execution",
+        "oracle",
+        "environment",
+        "quality",
+        "cleanup",
+        "operation",
+        "exception"
+      ],
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/testIdentity"
+        },
+        "traceability": {
+          "$ref": "#/$defs/testTraceability"
+        },
+        "classification": {
+          "$ref": "#/$defs/testClassification"
+        },
+        "ownership": {
+          "$ref": "#/$defs/testOwnership"
+        },
+        "scope": {
+          "$ref": "#/$defs/testScope"
+        },
+        "preconditions": {
+          "$ref": "#/$defs/testPreconditions"
+        },
+        "test_data": {
+          "$ref": "#/$defs/testData"
+        },
+        "execution": {
+          "$ref": "#/$defs/testExecution"
+        },
+        "oracle": {
+          "$ref": "#/$defs/testOracle"
+        },
+        "environment": {
+          "$ref": "#/$defs/testEnvironment"
+        },
+        "quality": {
+          "$ref": "#/$defs/testQuality"
+        },
+        "cleanup": {
+          "$ref": "#/$defs/testCleanup"
+        },
+        "operation": {
+          "$ref": "#/$defs/testOperation"
+        },
+        "exception": {
+          "$ref": "#/$defs/testException"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testIdentity": {
+      "type": "object",
+      "required": [
+        "test_id",
+        "title",
+        "objective"
+      ],
+      "properties": {
+        "test_id": {
+          "$ref": "#/$defs/testId"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "objective": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testTraceability": {
+      "type": "object",
+      "required": [
+        "requirement_ids",
+        "defect_or_incident_ids",
+        "threat_ids",
+        "privacy_risk_ids",
+        "control_ids"
+      ],
+      "properties": {
+        "requirement_ids": {
+          "$ref": "#/$defs/stableIdList"
+        },
+        "defect_or_incident_ids": {
+          "$ref": "#/$defs/stableIdList"
+        },
+        "threat_ids": {
+          "$ref": "#/$defs/stableIdList"
+        },
+        "privacy_risk_ids": {
+          "$ref": "#/$defs/stableIdList"
+        },
+        "control_ids": {
+          "$ref": "#/$defs/stableIdList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testClassification": {
+      "type": "object",
+      "required": [
+        "test_types",
+        "test_layer",
+        "priority",
+        "severity_if_failed",
+        "execution_mode"
+      ],
+      "properties": {
+        "test_types": {
+          "$ref": "#/$defs/testCategoryIdList"
+        },
+        "test_layer": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "priority": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "severity_if_failed": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "execution_mode": {
+          "enum": [
+            "automated",
+            "manual"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "testOwnership": {
+      "type": "object",
+      "required": [
+        "author",
+        "responsible_owner",
+        "reviewer"
+      ],
+      "properties": {
+        "author": {
+          "$ref": "#/$defs/roleOrContextId"
+        },
+        "responsible_owner": {
+          "$ref": "#/$defs/roleOrContextId"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/roleOrContextId"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testScope": {
+      "type": "object",
+      "required": [
+        "component",
+        "included_behaviour",
+        "exclusions",
+        "supported_versions",
+        "supported_platforms"
+      ],
+      "properties": {
+        "component": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "included_behaviour": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "exclusions": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "supported_versions": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "supported_platforms": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testPreconditions": {
+      "type": "object",
+      "required": [
+        "initial_state",
+        "dependencies",
+        "identity_and_permissions",
+        "configuration",
+        "feature_flags"
+      ],
+      "properties": {
+        "initial_state": {
+          "$ref": "#/$defs/stringOrNotApplicable"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "identity_and_permissions": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "configuration": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "feature_flags": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testData": {
+      "type": "object",
+      "required": [
+        "inputs",
+        "generation_method",
+        "source",
+        "classification",
+        "boundary_values",
+        "retention_and_cleanup"
+      ],
+      "properties": {
+        "inputs": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "generation_method": {
+          "$ref": "#/$defs/stringOrNotApplicable"
+        },
+        "source": {
+          "enum": [
+            "synthetic",
+            "generated",
+            "anonymized",
+            "approved_real"
+          ]
+        },
+        "classification": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "boundary_values": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "retention_and_cleanup": {
+          "$ref": "#/$defs/stringOrNotApplicable"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testExecution": {
+      "type": "object",
+      "required": [
+        "steps",
+        "concurrency",
+        "timing_and_timeouts",
+        "random_seed",
+        "repetition_count"
+      ],
+      "properties": {
+        "steps": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "concurrency": {
+          "$ref": "#/$defs/stringOrNotApplicable"
+        },
+        "timing_and_timeouts": {
+          "$ref": "#/$defs/stringOrNotApplicable"
+        },
+        "random_seed": {
+          "$ref": "#/$defs/integerOrNotApplicable"
+        },
+        "repetition_count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "testOracle": {
+      "type": "object",
+      "required": [
+        "expected_outputs",
+        "expected_state_changes",
+        "required_invariants",
+        "prohibited_side_effects",
+        "expected_logs_events_and_alerts",
+        "expected_failure_mode"
+      ],
+      "properties": {
+        "expected_outputs": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "expected_state_changes": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "required_invariants": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "prohibited_side_effects": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "expected_logs_events_and_alerts": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "expected_failure_mode": {
+          "$ref": "#/$defs/stringOrNotApplicable"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testEnvironment": {
+      "type": "object",
+      "required": [
+        "code_version",
+        "dependency_versions",
+        "schema_version",
+        "infrastructure_configuration"
+      ],
+      "properties": {
+        "code_version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dependency_versions": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "schema_version": {
+          "$ref": "#/$defs/stringOrNotApplicable"
+        },
+        "infrastructure_configuration": {
+          "$ref": "#/$defs/stringOrNotApplicable"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testQuality": {
+      "type": "object",
+      "required": [
+        "independent",
+        "repeatable",
+        "self_validating",
+        "maximum_duration",
+        "resource_limits",
+        "required_failure_diagnostics"
+      ],
+      "properties": {
+        "independent": {
+          "type": "boolean"
+        },
+        "repeatable": {
+          "type": "boolean"
+        },
+        "self_validating": {
+          "type": "boolean"
+        },
+        "maximum_duration": {
+          "$ref": "#/$defs/stringOrNotApplicable"
+        },
+        "resource_limits": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "required_failure_diagnostics": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testCleanup": {
+      "type": "object",
+      "required": [
+        "cleanup_steps",
+        "cleanup_verification"
+      ],
+      "properties": {
+        "cleanup_steps": {
+          "$ref": "#/$defs/stringListOrNotApplicable"
+        },
+        "cleanup_verification": {
+          "$ref": "#/$defs/stringOrNotApplicable"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testOperation": {
+      "type": "object",
+      "required": [
+        "execution_trigger",
+        "pipeline_stage",
+        "evidence_retained",
+        "failure_owner",
+        "blocks_merge",
+        "blocks_release",
+        "blocks_deployment"
+      ],
+      "properties": {
+        "execution_trigger": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "pipeline_stage": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "evidence_retained": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "failure_owner": {
+          "$ref": "#/$defs/roleOrContextId"
+        },
+        "blocks_merge": {
+          "type": "boolean"
+        },
+        "blocks_release": {
+          "type": "boolean"
+        },
+        "blocks_deployment": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "testException": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "waiver_reason",
+            "compensating_controls",
+            "accountable_owner",
+            "expiry_date"
+          ],
+          "properties": {
+            "waiver_reason": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "compensating_controls": {
+              "$ref": "#/$defs/nonEmptyStringList"
+            },
+            "accountable_owner": {
+              "$ref": "#/$defs/roleOrContextId"
+            },
+            "expiry_date": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "waiver_reason",
+            "compensating_controls",
+            "accountable_owner",
+            "expiry_date"
+          ],
+          "properties": {
+            "waiver_reason": {
+              "$ref": "#/$defs/notApplicable"
+            },
+            "compensating_controls": {
+              "$ref": "#/$defs/notApplicable"
+            },
+            "accountable_owner": {
+              "$ref": "#/$defs/notApplicable"
+            },
+            "expiry_date": {
+              "$ref": "#/$defs/notApplicable"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

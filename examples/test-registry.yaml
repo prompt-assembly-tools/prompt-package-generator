@@ -1,0 +1,477 @@
+# ILLUSTRATIVE ONLY: this example demonstrates the registry contract; it is
+# neither the project's central registry nor retained test or release evidence.
+schema_version: 1.0.0
+registry_id: REGISTRY-POLICY-EXAMPLE
+
+policy:
+  source: policies/code-quality-policy.yaml
+  policy_id: CQP-001
+  version: 1.0.0-beta.2
+  sha256: "sha256:af7a5cd5d7b7b87701490b8a57358b8c62b298b9872bcb8c1a5cf2c58542b3c7"
+
+ownership:
+  registry_owner: ROLE-CODE-QUALITY-OWNER
+  registry_reviewer: CTX-INDEPENDENT-REVIEW-001
+
+category_applicability:
+  TC-FUNCTIONAL-UNIT:
+    status: applicable
+    test_ids:
+      - TEST-POLICY-CONTRACT-001
+  TC-FUNCTIONAL-COMPONENT:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-FUNCTIONAL-CONTRACT:
+    status: applicable
+    test_ids:
+      - TEST-POLICY-CONTRACT-001
+  TC-FUNCTIONAL-INTEGRATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-FUNCTIONAL-SYSTEM:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-FUNCTIONAL-END-TO-END:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-FUNCTIONAL-ACCEPTANCE:
+    status: applicable
+    test_ids:
+      - TEST-POLICY-CONTRACT-001
+  TC-FUNCTIONAL-REGRESSION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-FUNCTIONAL-SMOKE:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+
+  TC-BEHAVIOUR-POSITIVE:
+    status: applicable
+    test_ids:
+      - TEST-POLICY-CONTRACT-001
+  TC-BEHAVIOUR-NEGATIVE:
+    status: applicable
+    test_ids:
+      - TEST-POLICY-CONTRACT-001
+  TC-BEHAVIOUR-BOUNDARY:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-BEHAVIOUR-ERROR-PATH:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-BEHAVIOUR-STATE-TRANSITION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-BEHAVIOUR-INVARIANT:
+    status: applicable
+    test_ids:
+      - TEST-POLICY-CONTRACT-001
+  TC-BEHAVIOUR-PROPERTY-BASED:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-BEHAVIOUR-FUZZ:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-BEHAVIOUR-MUTATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+
+  TC-DATA-PERSISTENCE:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-DATA-MIGRATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-DATA-MIGRATION-ROLLBACK:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-DATA-BACKUP-RESTORE:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-DATA-CORRUPTION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+
+  TC-CONCURRENCY:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-CONCURRENCY-RACE-CONDITION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-CONCURRENCY-ORDERING-DUPLICATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-CONCURRENCY-IDEMPOTENCY:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-CONCURRENCY-PARTITION-CONSISTENCY:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+
+  TC-OPERATIONS-PERFORMANCE:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-OPERATIONS-LOAD:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-OPERATIONS-STRESS:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-OPERATIONS-SOAK:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-OPERATIONS-RESOURCE-LIMIT:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-OPERATIONS-FAULT-INJECTION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-OPERATIONS-RECOVERY:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-OPERATIONS-DEPLOYMENT:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-OPERATIONS-COMPATIBILITY:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+
+  TC-SECURITY-AUTHENTICATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-SECURITY-SESSION-MANAGEMENT:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-SECURITY-AUTHORIZATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-SECURITY-TENANT-ISOLATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-SECURITY-INJECTION-PARSER:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-SECURITY-BUSINESS-LOGIC-ABUSE:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-SECURITY-CRYPTOGRAPHY:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-SECURITY-SECRETS-EXPOSURE:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-SECURITY-CONFIGURATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-SECURITY-SUPPLY-CHAIN:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-SECURITY-AUDIT-DETECTION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-SECURITY-PENETRATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+
+  TC-PRIVACY-DATA-INVENTORY-LIFECYCLE:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-PRIVACY-DATA-MINIMIZATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-PRIVACY-PURPOSE-LIMITATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-PRIVACY-CONSENT-DEFAULTS:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-PRIVACY-ACCESS-CORRECTION-EXPORT:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-PRIVACY-DELETION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-PRIVACY-RETENTION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-PRIVACY-LOGGING-ANALYTICS:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-PRIVACY-DE-IDENTIFICATION:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-PRIVACY-TEST-DATA:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+
+  TC-STATIC-COMPILE-TYPE:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-STATIC-LINTING:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-STATIC-SECURITY-ANALYSIS:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-STATIC-SECRET-SCANNING:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-STATIC-DEPENDENCY-SCANNING:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-STATIC-CONFIGURATION-SCANNING:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-STATIC-MANUAL-CODE-REVIEW:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-STATIC-THREAT-MODEL-REVIEW:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+  TC-STATIC-PRIVACY-REVIEW:
+    status: not_applicable
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+
+exclusions:
+  EXCLUSION-NON-RUNTIME-EXAMPLE:
+    exclusion_id: EXCLUSION-NON-RUNTIME-EXAMPLE
+    category_ids:
+      - TC-FUNCTIONAL-COMPONENT
+      - TC-FUNCTIONAL-INTEGRATION
+      - TC-FUNCTIONAL-SYSTEM
+      - TC-FUNCTIONAL-END-TO-END
+      - TC-FUNCTIONAL-REGRESSION
+      - TC-FUNCTIONAL-SMOKE
+      - TC-BEHAVIOUR-BOUNDARY
+      - TC-BEHAVIOUR-ERROR-PATH
+      - TC-BEHAVIOUR-STATE-TRANSITION
+      - TC-BEHAVIOUR-PROPERTY-BASED
+      - TC-BEHAVIOUR-FUZZ
+      - TC-BEHAVIOUR-MUTATION
+      - TC-DATA-PERSISTENCE
+      - TC-DATA-MIGRATION
+      - TC-DATA-MIGRATION-ROLLBACK
+      - TC-DATA-BACKUP-RESTORE
+      - TC-DATA-CORRUPTION
+      - TC-CONCURRENCY
+      - TC-CONCURRENCY-RACE-CONDITION
+      - TC-CONCURRENCY-ORDERING-DUPLICATION
+      - TC-CONCURRENCY-IDEMPOTENCY
+      - TC-CONCURRENCY-PARTITION-CONSISTENCY
+      - TC-OPERATIONS-PERFORMANCE
+      - TC-OPERATIONS-LOAD
+      - TC-OPERATIONS-STRESS
+      - TC-OPERATIONS-SOAK
+      - TC-OPERATIONS-RESOURCE-LIMIT
+      - TC-OPERATIONS-FAULT-INJECTION
+      - TC-OPERATIONS-RECOVERY
+      - TC-OPERATIONS-DEPLOYMENT
+      - TC-OPERATIONS-COMPATIBILITY
+      - TC-SECURITY-AUTHENTICATION
+      - TC-SECURITY-SESSION-MANAGEMENT
+      - TC-SECURITY-AUTHORIZATION
+      - TC-SECURITY-TENANT-ISOLATION
+      - TC-SECURITY-INJECTION-PARSER
+      - TC-SECURITY-BUSINESS-LOGIC-ABUSE
+      - TC-SECURITY-CRYPTOGRAPHY
+      - TC-SECURITY-SECRETS-EXPOSURE
+      - TC-SECURITY-CONFIGURATION
+      - TC-SECURITY-SUPPLY-CHAIN
+      - TC-SECURITY-AUDIT-DETECTION
+      - TC-SECURITY-PENETRATION
+      - TC-PRIVACY-DATA-INVENTORY-LIFECYCLE
+      - TC-PRIVACY-DATA-MINIMIZATION
+      - TC-PRIVACY-PURPOSE-LIMITATION
+      - TC-PRIVACY-CONSENT-DEFAULTS
+      - TC-PRIVACY-ACCESS-CORRECTION-EXPORT
+      - TC-PRIVACY-DELETION
+      - TC-PRIVACY-RETENTION
+      - TC-PRIVACY-LOGGING-ANALYTICS
+      - TC-PRIVACY-DE-IDENTIFICATION
+      - TC-PRIVACY-TEST-DATA
+      - TC-STATIC-COMPILE-TYPE
+      - TC-STATIC-LINTING
+      - TC-STATIC-SECURITY-ANALYSIS
+      - TC-STATIC-SECRET-SCANNING
+      - TC-STATIC-DEPENDENCY-SCANNING
+      - TC-STATIC-CONFIGURATION-SCANNING
+      - TC-STATIC-MANUAL-CODE-REVIEW
+      - TC-STATIC-THREAT-MODEL-REVIEW
+      - TC-STATIC-PRIVACY-REVIEW
+    reason: This registry is a contract example for static policy documents, not a production runtime or deployed application; the listed categories are outside its approved illustrative scope.
+    role_owner: ROLE-CODE-QUALITY-OWNER
+    review_date: "2026-10-01"
+    independent_review:
+      reviewer: CTX-INDEPENDENT-REVIEW-001
+      status: approved
+      evidence_ids:
+        - EVIDENCE-EXAMPLE-EXCLUSION-REVIEW-001
+    user_approval:
+      status: approved
+      evidence_id: EVIDENCE-EXAMPLE-USER-APPROVAL-001
+
+tests:
+  TEST-POLICY-CONTRACT-001:
+    identity:
+      test_id: TEST-POLICY-CONTRACT-001
+      title: Validate the code-quality policy and registry contract
+      objective: Prove that the policy preserves the approved taxonomy and metadata fields and that this example satisfies the structural and cross-reference rules.
+    traceability:
+      requirement_ids:
+        - REQ-CODE-QUALITY-POLICY-001
+        - REQ-TEST-REGISTRY-001
+      defect_or_incident_ids: []
+      threat_ids:
+        - THREAT-POLICY-DRIFT-001
+      privacy_risk_ids:
+        - PRIVACY-RISK-PERSONAL-OWNER-001
+      control_ids:
+        - CONTROL-INDEPENDENT-REVIEW-001
+    classification:
+      test_types:
+        - TC-FUNCTIONAL-UNIT
+        - TC-FUNCTIONAL-CONTRACT
+        - TC-FUNCTIONAL-ACCEPTANCE
+        - TC-BEHAVIOUR-POSITIVE
+        - TC-BEHAVIOUR-NEGATIVE
+        - TC-BEHAVIOUR-INVARIANT
+      test_layer: policy_contract
+      priority: critical
+      severity_if_failed: critical
+      execution_mode: automated
+    ownership:
+      author: ROLE-TEST-AUTHOR
+      responsible_owner: ROLE-CODE-QUALITY-OWNER
+      reviewer: CTX-INDEPENDENT-REVIEW-001
+    scope:
+      component: code-quality policy, registry schema, example, and validators
+      included_behaviour:
+        - Stable taxonomy IDs and descriptions
+        - Complete per-test metadata field contract
+        - Registry JSON Schema validation
+        - Policy-aware applicability and cross-reference validation
+      exclusions:
+        status: not_applicable
+        reason: This test's complete scope is stated in included_behaviour.
+      supported_versions:
+        - 1.0.0-beta.2
+      supported_platforms:
+        - Windows
+        - macOS
+        - Linux
+    preconditions:
+      initial_state: Repository policy, schema, example, and validator files are present.
+      dependencies:
+        - Python 3.11 or newer
+        - PyYAML 6 or newer
+        - jsonschema 4.20 or newer
+        - Python standard-library unittest
+      identity_and_permissions:
+        status: not_applicable
+        reason: Validation is read-only and does not use an authenticated identity.
+      configuration:
+        status: not_applicable
+        reason: Validation uses repository-relative paths and requires no runtime configuration.
+      feature_flags:
+        status: not_applicable
+        reason: The policy contract has no feature-flagged behavior.
+    test_data:
+      inputs:
+        - policies/code-quality-policy.yaml
+        - schemas/test-registry.schema.json
+        - examples/test-registry.yaml
+      generation_method: Repository-controlled policy fixtures.
+      source: generated
+      classification: non-sensitive repository fixture
+      boundary_values:
+        - Missing required metadata field
+        - Unknown category ID
+        - Personal-name ownership value
+        - Unapproved applicability exclusion
+      retention_and_cleanup: Retain fixtures in version control; validation creates no persistent test data.
+    execution:
+      steps:
+        - Load the policy, schema, and example.
+        - Validate the JSON Schema definition.
+        - Validate the example against the JSON Schema.
+        - Verify the exact taxonomy and metadata field sets.
+        - Resolve every test and exclusion cross-reference.
+        - Exercise representative invalid registries and require rejection.
+      concurrency:
+        status: not_applicable
+        reason: The validator is deterministic and single-process.
+      timing_and_timeouts: Complete within 30 seconds under the supported CI baseline.
+      random_seed:
+        status: not_applicable
+        reason: The test uses fixed deterministic fixtures.
+      repetition_count: 1
+    oracle:
+      expected_outputs:
+        - All valid-contract assertions pass.
+        - Every intentionally malformed registry is rejected.
+      expected_state_changes:
+        status: not_applicable
+        reason: Validation is read-only.
+      required_invariants:
+        - The policy contains exactly 68 unique test-category IDs.
+        - The example assesses every policy category exactly once.
+        - Applicable categories resolve to tests and excluded categories resolve to approved exclusion records.
+        - Every test ownership value is a role or context identifier.
+      prohibited_side_effects:
+        - No repository files are modified.
+        - No network request is made.
+        - No personal identifier is introduced.
+      expected_logs_events_and_alerts:
+        - unittest reports the exact failing assertion for a malformed contract.
+      expected_failure_mode: Fail closed with a schema or policy-aware validation error.
+    environment:
+      code_version: 0.1.0-beta.1
+      dependency_versions:
+        - PyYAML >= 6
+        - jsonschema >= 4.20
+        - Python standard-library unittest
+      schema_version: 1.0.0
+      infrastructure_configuration:
+        status: not_applicable
+        reason: The test does not require deployed infrastructure.
+    quality:
+      independent: true
+      repeatable: true
+      self_validating: true
+      maximum_duration: 30 seconds
+      resource_limits:
+        - 256 MiB memory
+        - One process
+      required_failure_diagnostics:
+        - Failing JSON path or policy invariant
+        - Expected and actual stable IDs
+    cleanup:
+      cleanup_steps:
+        status: not_applicable
+        reason: The test creates no persistent state.
+      cleanup_verification: Confirm that repository status is unchanged by validation.
+    operation:
+      execution_trigger: python -m unittest discover -s tests -v
+      pipeline_stage: pre-merge validation
+      evidence_retained:
+        - Test command
+        - Tool versions
+        - Exit code
+        - Complete test output
+      failure_owner: ROLE-CODE-QUALITY-OWNER
+      blocks_merge: true
+      blocks_release: true
+      blocks_deployment: true
+    exception:
+      waiver_reason:
+        status: not_applicable
+        reason: No waiver is active for this test.
+      compensating_controls:
+        status: not_applicable
+        reason: No waiver is active for this test.
+      accountable_owner:
+        status: not_applicable
+        reason: No waiver is active for this test.
+      expiry_date:
+        status: not_applicable
+        reason: No waiver is active for this test.

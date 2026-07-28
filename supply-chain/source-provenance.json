@@ -1,0 +1,263 @@
+{
+  "document_type": "source-integrity-manifest",
+  "schema_version": "1.0",
+  "release": {
+    "name": "prompt-package-generator",
+    "version": "0.1.0b1",
+    "stage": "beta-1-candidate"
+  },
+  "scope": {
+    "kind": "selected-release-control-materials",
+    "complete_source_tree": false,
+    "description": "Enumerates the complete runtime Python package, dependency, policy, registry, CI, licensing, security, bundled-contract, version-boundary, release-procedure, and complete unittest-suite inputs. It is not a manifest of every repository document."
+  },
+  "hash_algorithm": "sha256",
+  "digest_convention": "SHA-256 over raw file bytes; paths are sorted POSIX-style repository-relative paths.",
+  "attestation": false,
+  "signed": false,
+  "slsa_level": null,
+  "reproducible_build_claim": false,
+  "dependency_resolution": {
+    "runtime_input": "pyproject.toml",
+    "bootstrap_input": "requirements/bootstrap.in",
+    "resolver": "pip-tools",
+    "resolver_version": "7.6.0",
+    "resolver_python": "3.12",
+    "normalization": "Machine-local generator paths were replaced with neutral, repository-relative explanatory headers; package pins and artifact hashes were not altered."
+  },
+  "supported_environments": [
+    {
+      "os": "linux",
+      "python": "3.11"
+    },
+    {
+      "os": "linux",
+      "python": "3.12"
+    },
+    {
+      "os": "linux",
+      "python": "3.13"
+    },
+    {
+      "os": "macos",
+      "python": "3.11"
+    },
+    {
+      "os": "macos",
+      "python": "3.12"
+    },
+    {
+      "os": "macos",
+      "python": "3.13"
+    },
+    {
+      "os": "windows",
+      "python": "3.11"
+    },
+    {
+      "os": "windows",
+      "python": "3.12"
+    },
+    {
+      "os": "windows",
+      "python": "3.13"
+    }
+  ],
+  "materials": [
+    {
+      "path": ".github/dependabot.yml",
+      "sha256": "2002b8d823b97631a5db9691d4031cdc390f7543311a65a01f9b6c4f7b18a9e6"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "5cb759a555f3bb2e2e4fe7136e0b0c6eb57bceec88ec690042362e6a621fde4d"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "7ecca0d07811c0ff1319246bb79bd23293290a4d56d908791c939d2565f11309"
+    },
+    {
+      "path": "LICENSING_HISTORY.md",
+      "sha256": "78c8e7b24785e1a9e5918f6085a196d1f4881f7d51fce0a08cdd2d1f4e45686a"
+    },
+    {
+      "path": "PROMPT_PACKAGE_SCHEMA.json",
+      "sha256": "f3a768c5d29bf019236cd1d55ae5c311fc475c3403f55d75906463859d74a789"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "3fe0fecd4a3f6132489d4dd05474ea9ccb5b26baef5d790b837ee042208a1777"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "2960c9bdf91b2e66f3acceb196c8344ad92dac1d930d958c2ef6d643ce96d5ee"
+    },
+    {
+      "path": "docs/BETA-1-SPEC.md",
+      "sha256": "d66310592f6aaa1f245511ef36fa08de01d8b12feb02b87c3201f502c5268fd3"
+    },
+    {
+      "path": "docs/RELEASE.md",
+      "sha256": "154728ddff18e2d5f1fc524781cfba4d3b250df2a7798b3d9e253e52a5f63365"
+    },
+    {
+      "path": "docs/SUPPLY_CHAIN.md",
+      "sha256": "3b1d1e2941ec591e6b9af15f48c97edd21f7a73c426084018aeb9bc85de07c76"
+    },
+    {
+      "path": "examples/test-registry.yaml",
+      "sha256": "b4f640ff5f5e04b08968e6d4abba851d800e7e6e8f827b9b4af046b749cee3b5"
+    },
+    {
+      "path": "policies/code-quality-policy.yaml",
+      "sha256": "d2ae50ac24feaafdb39a13c1a14fda1825216c738c9212f1b21f959eadf9b914"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "652bbb41a61ead6af8617e425fc244cf1a59abef9f2a2f18955b41cf7d8acef1"
+    },
+    {
+      "path": "requirements/README.md",
+      "sha256": "2856e0eed2a52ed1f2a0be190bd78dbd7d8d826fbff50d449c9da440aa098cfb"
+    },
+    {
+      "path": "requirements/bootstrap.in",
+      "sha256": "745ef7a84da5707bf0fa3261b03dad2683cb50777236176bf81fff100046d28e"
+    },
+    {
+      "path": "requirements/bootstrap.lock",
+      "sha256": "d1e78088b5749ff1c9eeb4964c01646ec48f41c45a06ba197c1c4ba4c813ec9a"
+    },
+    {
+      "path": "requirements/runtime.lock",
+      "sha256": "5a8b3f7d572f60ce73135ce5ac679731d41b4d5110ef0f890af6167ac18a3f72"
+    },
+    {
+      "path": "schemas/test-registry.schema.json",
+      "sha256": "df479b6ee957fec746970828c79983e4ee5e170549926fb2c8a535fc40a93e9d"
+    },
+    {
+      "path": "src/promptgen/__init__.py",
+      "sha256": "54076959d2d0c5a58f8798bb55406a4a5e3ff0ee8500f10dd771a1adbd5d4be8"
+    },
+    {
+      "path": "src/promptgen/__main__.py",
+      "sha256": "7d7bf62dcdcb3016ae92ddbe585be95f3e8db061f01ff43dc9580717bf7de249"
+    },
+    {
+      "path": "src/promptgen/assembly.py",
+      "sha256": "41ad0f29992786f38658ff101cc06cd7859dcb42a3447d4064cb34bfc44281f2"
+    },
+    {
+      "path": "src/promptgen/canonical.py",
+      "sha256": "93af728a8e5d67cbbf66ff2660fee1b5afca84cd2c1e9cdff240c2c0237753ac"
+    },
+    {
+      "path": "src/promptgen/cli.py",
+      "sha256": "bbae707af094a384655f406db2b18b114ae62cae870b36df7511e77356c64735"
+    },
+    {
+      "path": "src/promptgen/data/__init__.py",
+      "sha256": "d5db9bb3a874fe7fae4a920ef58bde1c27a255c5963c6b739923eef98cda2e6e"
+    },
+    {
+      "path": "src/promptgen/data/code-quality-policy.yaml",
+      "sha256": "d2ae50ac24feaafdb39a13c1a14fda1825216c738c9212f1b21f959eadf9b914"
+    },
+    {
+      "path": "src/promptgen/data/prompt-package.schema.json",
+      "sha256": "f3a768c5d29bf019236cd1d55ae5c311fc475c3403f55d75906463859d74a789"
+    },
+    {
+      "path": "src/promptgen/data/test-registry.schema.json",
+      "sha256": "df479b6ee957fec746970828c79983e4ee5e170549926fb2c8a535fc40a93e9d"
+    },
+    {
+      "path": "src/promptgen/errors.py",
+      "sha256": "3f7036bfaa54ad2dfdd7d2571ea2f78d1a224c80d5b7595109c524b8404d35d9"
+    },
+    {
+      "path": "src/promptgen/io.py",
+      "sha256": "95423a87fde9cd2b671103a3b47b0d447ea7aa758105e78065aaae4a289f6672"
+    },
+    {
+      "path": "src/promptgen/policy.py",
+      "sha256": "8a823e14ea140b7099ba8d8b4e184bb27a404d128a2d6ed292936dd5f409a20f"
+    },
+    {
+      "path": "src/promptgen/receipt.py",
+      "sha256": "5e365aec66bd32abc4249a46bdd351bbcc866350a3749457fe31465d29fd9fd9"
+    },
+    {
+      "path": "src/promptgen/scaffold.py",
+      "sha256": "fed338dd92bc78766c032afef12db94a214fbedbd74b006a0ecd745080e21f4c"
+    },
+    {
+      "path": "src/promptgen/schema.py",
+      "sha256": "bac9e2a10dba1c5f4df44d0dcd7fdb60ec35ef5bc2d7b074d2f2a0dba0bc673f"
+    },
+    {
+      "path": "src/promptgen/validation.py",
+      "sha256": "4d4aaf427e0e474c9882be1ad3e43f561c95b7bee5c02c389509ea964d75f39d"
+    },
+    {
+      "path": "supply-chain/runtime.cdx.json",
+      "sha256": "fecf753ed5c6675cad4d43a3db203a7c4e9d32b2683dcdbaf4b37acca390c375"
+    },
+    {
+      "path": "test-registry.yaml",
+      "sha256": "02be0b02962d7bdda51a7c1ccbb101ae55c5e4537b848acde0ed388f889d0b78"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "sha256": "924410d55be649c6aaa18251af99c8f55913299005b1aba98b38c0bbf6f32de9"
+    },
+    {
+      "path": "tests/test_policy.py",
+      "sha256": "1ff01362f5b4c55b5100c94efbc20b9695763af571e1cefe9f2f84059906ac69"
+    },
+    {
+      "path": "tests/test_publication.py",
+      "sha256": "29a88ae807f12fd09819b4d51139fa069a1de0bf0d6f627dfb4c460c52c07ff0"
+    },
+    {
+      "path": "tests/test_registry.py",
+      "sha256": "bed1095a7507b719d38a2c2b368dcda0bda815f8954fdd4e412e886203c525ff"
+    },
+    {
+      "path": "tests/test_supply_chain.py",
+      "sha256": "656cea6d29b4014ad111cab06a31d50c93dd4a8fab9e17fa9272c4f9d3fcfe87"
+    }
+  ],
+  "verification": {
+    "offline": {
+      "commands": [
+        "python -m pip install --require-hashes --no-deps -r requirements/bootstrap.lock",
+        "python -m pip install --require-hashes -r requirements/runtime.lock",
+        "python -m pip install --no-build-isolation --no-deps -e .",
+        "python -m pip check",
+        "python -m compileall -q src tests",
+        "python -m unittest discover -s tests -v",
+        "promptgen --help"
+      ],
+      "result_embedded": false,
+      "meaning": "Commands define the verification procedure; this manifest does not claim that every supported matrix cell passed."
+    },
+    "online_advisory": {
+      "ci_job": "advisory-audit",
+      "action": "pypa/gh-action-pip-audit",
+      "action_commit": "1220774d901786e6f652ae159f7b6bc8fea6d266",
+      "input": "requirements/runtime.lock",
+      "network_required": true,
+      "result_embedded": false
+    }
+  },
+  "limitations": {
+    "claim": "This is not a signed SLSA provenance attestation.",
+    "selected_materials_only": "Only the enumerated release-control materials are bound; unlisted source files are outside this manifest.",
+    "origin_authentication": "Unsigned hashes detect drift from these bytes but do not authenticate their author, origin, or builder.",
+    "build_reproducibility": "No bit-for-bit wheel or sdist reproducibility claim is made.",
+    "matrix_compatibility": "Compatibility requires successful CI evidence for each environment; listing the matrix is not pass evidence.",
+    "vulnerability_status": "No vulnerability-free claim is made. Online results depend on network access and advisory data available at query time."
+  }
+}

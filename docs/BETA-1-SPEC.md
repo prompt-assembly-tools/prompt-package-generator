@@ -178,11 +178,13 @@ Linux. CI validates every supported Python version.
   already-granted rights are unaffected.
 - Remove personal names, usernames, email addresses, machine paths, and
   personalized copyright from the new reachable beta history.
-- Before release, use a private neutral-organization repository, a clean
-  depersonalized history, and a fresh clone.
+- Before public release, use a private neutral-organization repository, a
+  clean depersonalized history, and a fresh verification clone. Change
+  visibility only after explicit user approval of the exact verified revision.
 
 ## Release target
 
 Release SemVer `0.1.0-beta.1`, represented in Python distribution metadata as
-PEP 440 `0.1.0b1`, privately. Keep distribution inside the private GitHub
-repository until the user approves broader release.
+PEP 440 `0.1.0b1`, is the first public beta. It is distributed through the
+neutral organization's GitHub release after explicit user approval and is not
+published to PyPI.

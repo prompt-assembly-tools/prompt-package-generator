@@ -7,6 +7,8 @@ its PEP 440 equivalent, `0.1.0b1`.
 
 ## [0.1.0-beta.1] - 2026-07-28
 
+Public beta availability: 2026-07-29.
+
 ### Added
 
 - Four-expert, user-selected clarification and review workflow.
@@ -46,6 +48,8 @@ its PEP 440 equivalent, `0.1.0b1`.
   `1.0.0-beta.2`.
 - Modernized Python packaging metadata to use the SPDX `MIT` expression and an
   explicit bundled license file.
+- Published the first public GitHub beta from the clean, depersonalized,
+  neutral-organization release repository after explicit user approval.
 
 ### Removed
 

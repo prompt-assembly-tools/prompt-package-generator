@@ -1,7 +1,7 @@
 # Contributing
 
-Prompt Package Generator is in private beta. Contributions are governed by the
-repository's MIT License and current access controls.
+Prompt Package Generator is in public beta. Contributions are governed by the
+repository's MIT License and current contribution controls.
 
 ## Before changing anything
 

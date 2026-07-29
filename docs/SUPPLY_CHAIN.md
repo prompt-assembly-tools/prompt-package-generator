@@ -75,8 +75,9 @@ manual/release gates. A release reviewer should require:
 2. the online advisory job to complete successfully;
 3. lock, SBOM, notice, and source-integrity-manifest agreement;
 4. an independent review of dependency licenses and any reported advisories;
-5. publication from the separately verified private, depersonalized release
-   repository described in `docs/BETA-1-SPEC.md`.
+5. publication from the separately verified, depersonalized release repository
+   described in `docs/BETA-1-SPEC.md`, kept private until explicit
+   public-release approval.
 
 A local pass is evidence for the local environment only. It is not evidence for
-the entire matrix or for the private publication boundary.
+the entire matrix or for the private-before-approval publication boundary.

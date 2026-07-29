@@ -11,8 +11,8 @@ of service, shared learning, and helping others succeed. The project is
 committed to remaining free and open source so its MIT-licensed releases can be
 used, studied, modified, and shared.
 
-Beta 1 target: `0.1.0-beta.1`. Python distribution metadata uses the PEP 440
-equivalent `0.1.0b1`; both names identify the same release.
+Current public beta: `0.1.0-beta.1`. Python distribution metadata uses the
+PEP 440 equivalent `0.1.0b1`; both names identify the same release.
 
 A package contains exactly two synchronized artifacts:
 
@@ -269,7 +269,7 @@ See [`CODE_REVIEW_PROTOCOL.md`](CODE_REVIEW_PROTOCOL.md) and
 | [`CODE_REVIEW_PROTOCOL.md`](CODE_REVIEW_PROTOCOL.md) | Read-only review and approved remediation workflow. |
 | [`PROMPT_PACKAGE_SCHEMA.json`](PROMPT_PACKAGE_SCHEMA.json) | Beta 1 JSON component and evidence schemas. |
 | [`docs/BETA-1-SPEC.md`](docs/BETA-1-SPEC.md) | Approved Beta 1 implementation baseline. |
-| [`docs/RELEASE.md`](docs/RELEASE.md) | Clean-history private-beta release gates and verification. |
+| [`docs/RELEASE.md`](docs/RELEASE.md) | Clean-history Beta 1 release gates and verification. |
 | [`policies/code-quality-policy.yaml`](policies/code-quality-policy.yaml) | Versioned code-quality policy embedded in applicable packages. |
 | [`schemas/test-registry.schema.json`](schemas/test-registry.schema.json) | Per-test metadata and exclusion contract. |
 | [`examples/`](examples/) | Validated Prompt Package and test-registry examples. |
@@ -284,7 +284,8 @@ Beta 1 uses the MIT License with the neutral contributor notice. Earlier public
 versions were distributed under GPLv3; rights already granted for those
 versions are unaffected.
 
-Release SemVer `0.1.0-beta.1` (Python distribution version `0.1.0b1`)
-privately from a neutral-organization repository with a clean, depersonalized
-history and a fresh verification clone. Broader distribution requires explicit
-user approval.
+Release SemVer `0.1.0-beta.1` (Python distribution version `0.1.0b1`) is the
+first public beta. It was prepared in a private neutral-organization repository
+with a clean, depersonalized history, verified from a fresh clone, and made
+public only after explicit user approval. Beta 1 is distributed through its
+GitHub release and is not published to PyPI.

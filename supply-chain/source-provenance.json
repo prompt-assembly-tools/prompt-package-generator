@@ -4,7 +4,7 @@
   "release": {
     "name": "prompt-package-generator",
     "version": "0.1.0b1",
-    "stage": "beta-1-candidate"
+    "stage": "beta-1-release"
   },
   "scope": {
     "kind": "selected-release-control-materials",
@@ -94,15 +94,15 @@
     },
     {
       "path": "docs/BETA-1-SPEC.md",
-      "sha256": "d66310592f6aaa1f245511ef36fa08de01d8b12feb02b87c3201f502c5268fd3"
+      "sha256": "42952fe94b6dd77e25d703acad94bf3897e6868b342a5431db43d8834774dd85"
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "854a10c97d443d36f136d9acecbcd8c477a7ca7e7d093f9cf16bd60feb69586a"
+      "sha256": "3178f2551e6d68d17d56d16c1f4b4541adff2b6a5f42cf30c0bc6564989c10bf"
     },
     {
       "path": "docs/SUPPLY_CHAIN.md",
-      "sha256": "3b1d1e2941ec591e6b9af15f48c97edd21f7a73c426084018aeb9bc85de07c76"
+      "sha256": "6fe601fcaa4425b7de333d8352d80c1eadadb30ed985d962ebc84b0741b98f05"
     },
     {
       "path": "examples/test-registry.yaml",

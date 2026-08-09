@@ -188,10 +188,10 @@ report deviations without modifying the code.
             "id": "NC_AGENT_BUDGET",
             "category": "NEGATIVE_CONSTRAINT",
             "status": "CONFIRMED",
-                "statement": (
-                    "Only the root delegates; no more than eight delegated and nine total "
-                    "contexts are active; slots are atomically reserved and released "
-                    "after closure."
+            "statement": (
+                "Only the root delegates; no more than eight delegated and nine total "
+                "contexts are active; slots are atomically reserved and released "
+                "after closure."
             ),
             "source": "Beta 2 approved specification",
             "user_approved": True,

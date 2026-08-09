@@ -106,7 +106,7 @@
     },
     {
       "path": "MASTER.md",
-      "sha256": "508659f84e8b79c9c33551291e59e402d27acaf439640fc482249b3d03b52dc2"
+      "sha256": "f94b572f016b145b08529870b87e8fb36281b3f67e60dae7bb8fa43cfc3b5ccc"
     },
     {
       "path": "PROMPT_PACKAGE_SCHEMA.json",
@@ -234,7 +234,7 @@
     },
     {
       "path": "src/promptgen/scaffold.py",
-      "sha256": "e243e1768bea6492b6c879ff1461d316363970031e77472fc940edbbd1be32b3"
+      "sha256": "3691be0488d93b1a7ff24b33c023137d781eb31bf24cee8aa3d09e49e5d2ed32"
     },
     {
       "path": "src/promptgen/schema.py",

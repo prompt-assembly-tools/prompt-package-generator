@@ -115,7 +115,7 @@ Use UTF-8 without a byte-order mark and LF line endings.
 2. **Input Digest Register revision ID:** SHA-256 of the RFC 8785 canonical JSON
    serialization of the `entries` array.
 3. **JSON content ID:** parse the JSON component and serialize it with the Beta
-   1 canonical JSON procedure, then hash the resulting bytes.
+   2 canonical JSON procedure, then hash the resulting bytes.
 4. **Package revision ID:** SHA-256 of the ASCII Markdown content ID, one LF,
    and the ASCII JSON content ID, with no trailing LF.
 5. **Assembly ID:** SHA-256 of the canonical assembled request object.

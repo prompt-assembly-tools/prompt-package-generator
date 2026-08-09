@@ -29,9 +29,9 @@
     ],
     "component": {
       "type": "application",
-      "bom-ref": "urn:promptgen:application:prompt-package-generator:0.1.0b1",
+      "bom-ref": "urn:promptgen:application:prompt-package-generator:0.1.0b2",
       "name": "prompt-package-generator",
-      "version": "0.1.0b1",
+      "version": "0.1.0b2",
       "licenses": [
         {
           "license": {
@@ -491,7 +491,7 @@
   ],
   "dependencies": [
     {
-      "ref": "urn:promptgen:application:prompt-package-generator:0.1.0b1",
+      "ref": "urn:promptgen:application:prompt-package-generator:0.1.0b2",
       "dependsOn": [
         "pkg:pypi/jsonschema@4.26.0",
         "pkg:pypi/pyyaml@6.0.3",

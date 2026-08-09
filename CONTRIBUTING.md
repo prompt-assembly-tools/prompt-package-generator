@@ -17,13 +17,15 @@ repository's MIT License and current contribution controls.
 1. Produce the smallest coherent change.
 2. Update or add traceable tests and test-registry entries.
 3. Run the complete applicable validation suite.
-4. Obtain fresh, read-only adversarial review from a context that did not
-   implement the change.
+4. Obtain one fresh, read-only adversarial review of the complete integrated
+   revision from a context that did not implement it.
 5. Correct every finding or record a narrow user-approved exception.
-6. Re-run affected checks after corrections.
+6. Re-run affected checks and have the same reviewer verify corrections.
 
-Material corrections require re-review. A completion claim must identify the
-exact commands, environment, exit status, and retained evidence.
+A second specialist is allowed only for genuinely critical work or a specific
+expertise gap recorded by the first reviewer. More than two reviewers requires
+prior user approval. A completion claim must identify the exact commands,
+environment, exit status, and retained evidence.
 
 ## Documentation and policy
 
@@ -31,6 +33,8 @@ exact commands, environment, exit status, and retained evidence.
 - Update `CHANGELOG.md` for release-relevant changes.
 - Treat `policies/code-quality-policy.yaml` as the single source for the
   generated code-quality contract.
+- Preserve its mode-aware target-root `AGENTS.md` contract and exact workflow:
+  `Implement → independent review → correct → verify → integrate`.
 - Follow its complete `clean_code` standard for code changes, tests,
   configuration, infrastructure, migrations, and deployment artifacts.
 - Do not manually maintain competing copies of generated policy content.

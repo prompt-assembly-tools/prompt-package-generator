@@ -1,6 +1,6 @@
 # Operating protocol — agents, evidence, and change control
 
-Version: `0.1.0-beta.1`
+Version: `0.1.0-beta.2`
 
 This protocol governs Prompt Package generation and any generated task that
 changes code or another governed artifact.
@@ -163,9 +163,20 @@ anonymized findings only after their independent clarification or review pass.
 The same four contexts are then reused for structured debate and exact-revision
 voting.
 
-Every authorized codebase change receives at least one fresh read-only
-adversarial reviewer that did not implement the change. A material correction
-repeats independent review.
+Every integrated revision receives one fresh read-only adversarial reviewer
+that did not implement it. The same reviewer verifies every correction in that
+review cycle; a correction does not create a new independent reviewer.
+
+Agents work as a connected team. Give them relevant task records, files,
+diffs, commits, tests, reports, decisions, and unresolved questions. Another
+agent's workspace is read-only by default. Do not allow concurrent edits to
+the same workspace or overlapping files; use a separate branch or worktree for
+independent experiments. Communicate directly where supported and preserve
+important communication in durable project files or task records.
+
+A second specialist reviewer is allowed only for genuinely critical work or a
+specific expertise gap recorded by the first reviewer. More than two
+independent reviewers requires prior user approval.
 
 ## Risk classification
 
@@ -191,7 +202,7 @@ before implementation.
 | Fresh adversarial review of complete change set | Required | Required | Required |
 | Independent authorship of material acceptance/regression checks | Optional | Required | Required |
 | Different model family for independent review, when available | Preferred | Required | Required |
-| Security/privacy/architecture/operations/domain specialists | When triggered | When triggered | All applicable |
+| One second specialist reviewer | Only for a recorded expertise gap | Only for criticality or a recorded expertise gap | Only for criticality or a recorded expertise gap |
 | Clean-environment final checks | Required | Required | Required |
 | User review of changed files | Required | Required | Required |
 
@@ -236,7 +247,8 @@ Use **Produce → Verify → Audit → Gate**.
 - Assign independent review according to the risk level.
 - Ask reviewers to refute claims and find concrete failure scenarios.
 - Have the producer, not the read-only reviewer, make corrections.
-- Re-run affected checks and reviews after material corrections.
+- Re-run affected checks after corrections and have the same reviewer verify
+  them.
 
 ### Audit
 
@@ -268,13 +280,17 @@ authoritative versioned policy.
 When applicable:
 
 - resolve the complete YAML object;
-- verify policy ID `CQP-001` and version `1.0.0-beta.2`;
+- verify policy ID `CQP-001` and version `1.0.0-beta.3`;
 - compute SHA-256 over its RFC 8785 canonical JSON form;
 - append the resolved policy to Markdown in `SEC_CODE_QUALITY` as the final
   prompt section and embed the same object in JSON;
 - preserve the complete `clean_code` standard and its requirement that changed
   or produced code adhere to it, with read-only reviews limited to reporting
   deviations;
+- preserve the complete `agent_collaboration` contract, including mode-aware
+  target-root `AGENTS.md` handling, one-reviewer correction cycles, the
+  two-reviewer approval ceiling, and the exact workflow
+  `Implement → independent review → correct → verify → integrate`;
 - use only the bundled authoritative policy for initialization, validation,
   assembly, receipts, and publication; reject custom overrides and
   package-local substitutes;

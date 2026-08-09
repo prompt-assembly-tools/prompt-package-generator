@@ -273,7 +273,7 @@ def _identity_check(
     ]
     _require(
         not mismatches,
-        "Beta 1 agent-budget values are missing or changed: " + ", ".join(mismatches),
+        "Beta 2 agent-budget values are missing or changed: " + ", ".join(mismatches),
     )
     mode = runtime.get("execution_mode")
     if mode == "portable_logical":
@@ -291,7 +291,7 @@ def _identity_check(
         )
     else:
         raise _CheckFailure("/runtime/execution_mode is invalid")
-    return "filenames, objective, execution mode, and Beta 1 agent budget are consistent"
+    return "filenames, objective, execution mode, and Beta 2 agent budget are consistent"
 
 
 def _markdown_hash_check(package: dict[str, Any], markdown_bytes: bytes) -> str:
@@ -492,7 +492,7 @@ def validate_package(
     *,
     schema_path: Path | None = None,
 ) -> ValidationReport:
-    """Run all deterministic Beta 1 validation checks."""
+    """Run all deterministic Beta 2 validation checks."""
 
     markdown_text, markdown_bytes = read_utf8(paths.markdown)
     package, json_bytes = read_json(paths.json)

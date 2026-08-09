@@ -1,4 +1,4 @@
-"""Creation of synchronized Beta 1 Prompt Package scaffolds."""
+"""Creation of synchronized Beta 2 Prompt Package scaffolds."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from .io import PackagePaths, atomic_write_many
 from .policy import POLICY_SECTION_ID, policy_contract, rendered_policy_yaml
 from .validation import EXCEPTION_ELIGIBLE_CHECK_IDS
 
-SCHEMA_VERSION = "0.1.0-beta.1"
+SCHEMA_VERSION = "0.1.0-beta.2"
 DEFAULT_PACKAGE_VERSION = "0.1.0"
 PROMPT_ID_PATTERN = re.compile(
     r"^(?!(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$))[A-Za-z0-9]"
@@ -137,6 +137,20 @@ def create_scaffold(
 
     section_ids, markdown = _base_markdown(title_value, objective_value)
     if code_mode != "not_applicable":
+        if code_mode == "change_authorized":
+            agents_md_instruction = (
+                "In change_authorized mode, you MUST create or update AGENTS.md at "
+                "the target repository root. Merge the required Agent Collaboration "
+                "and Review section without duplicating equivalent policy or deleting "
+                "or weakening unrelated or stricter instructions. Ask the user to "
+                "adjudicate any genuine instruction conflict."
+            )
+        else:
+            agents_md_instruction = (
+                "In review_only mode, you MUST inspect the target repository root "
+                "AGENTS.md and report missing, weakened, duplicated, or conflicting "
+                "requirements. You MUST NOT create, edit, or delete AGENTS.md."
+            )
         section_ids.append(POLICY_SECTION_ID)
         markdown += f"""
 
@@ -147,6 +161,8 @@ Apply the complete resolved code-quality policy below.
 Any code produced or modified under this prompt must adhere to the complete
 Clean Code Rules in this policy. In review_only mode, assess adherence and
 report deviations without modifying the code.
+
+{agents_md_instruction}
 
 ```yaml
 {rendered_policy_yaml(code_policy["resolved"]).rstrip()}
@@ -172,27 +188,41 @@ report deviations without modifying the code.
             "id": "NC_AGENT_BUDGET",
             "category": "NEGATIVE_CONSTRAINT",
             "status": "CONFIRMED",
-            "statement": (
-                "Only the root delegates; no more than eight delegated and nine total "
-                "contexts are active; slots are atomically reserved and released after closure."
+                "statement": (
+                    "Only the root delegates; no more than eight delegated and nine total "
+                    "contexts are active; slots are atomically reserved and released "
+                    "after closure."
             ),
-            "source": "Beta 1 approved specification",
+            "source": "Beta 2 approved specification",
             "user_approved": True,
         },
     ]
     if code_mode != "not_applicable":
-        digest_entries.append(
-            {
-                "id": "NC_CODE_QUALITY",
-                "category": "NEGATIVE_CONSTRAINT",
-                "status": "CONFIRMED",
-                "statement": (
-                    f"Apply code-quality policy {code_policy['policy_id']} "
-                    f"{code_policy['source']['version']} in {code_mode} mode."
-                ),
-                "source": code_policy["source"]["path"],
-                "user_approved": True,
-            }
+        digest_entries.extend(
+            [
+                {
+                    "id": "NC_CODE_QUALITY",
+                    "category": "NEGATIVE_CONSTRAINT",
+                    "status": "CONFIRMED",
+                    "statement": (
+                        f"Apply code-quality policy {code_policy['policy_id']} "
+                        f"{code_policy['source']['version']} in {code_mode} mode."
+                    ),
+                    "source": code_policy["source"]["path"],
+                    "user_approved": True,
+                },
+                {
+                    "id": "NC_AGENT_COLLABORATION",
+                    "category": "NEGATIVE_CONSTRAINT",
+                    "status": "CONFIRMED",
+                    "statement": (
+                        "Apply the mode-aware target-root AGENTS.md collaboration "
+                        "and bounded independent-review contract."
+                    ),
+                    "source": code_policy["source"]["path"],
+                    "user_approved": True,
+                },
+            ]
         )
 
     requirements: dict[str, Any] = {
@@ -216,6 +246,13 @@ report deviations without modifying the code.
             "digest_entry_ids": ["NC_CODE_QUALITY"],
             "markdown_section_ids": [POLICY_SECTION_ID],
             "json_pointers": ["/code_policy"],
+            "assembly_channels": ["instructions", "structured_context"],
+            "validation_check_ids": ["VAL_CODE_POLICY", "VAL_TRACEABILITY"],
+        }
+        requirements["REQ_AGENT_COLLABORATION"] = {
+            "digest_entry_ids": ["NC_AGENT_COLLABORATION"],
+            "markdown_section_ids": [POLICY_SECTION_ID],
+            "json_pointers": ["/code_policy/resolved/agent_collaboration"],
             "assembly_channels": ["instructions", "structured_context"],
             "validation_check_ids": ["VAL_CODE_POLICY", "VAL_TRACEABILITY"],
         }

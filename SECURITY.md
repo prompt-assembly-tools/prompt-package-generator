@@ -2,7 +2,7 @@
 
 ## Supported version
 
-Security fixes are developed for the latest Beta 1 revision.
+Security fixes are developed for the latest public beta revision.
 
 ## Reporting a vulnerability
 

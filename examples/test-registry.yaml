@@ -6,8 +6,8 @@ registry_id: REGISTRY-POLICY-EXAMPLE
 policy:
   source: policies/code-quality-policy.yaml
   policy_id: CQP-001
-  version: 1.0.0-beta.2
-  sha256: "sha256:af7a5cd5d7b7b87701490b8a57358b8c62b298b9872bcb8c1a5cf2c58542b3c7"
+  version: 1.0.0-beta.3
+  sha256: "sha256:e06507d2b7b4ba0b4f7bfc540c791ff68be5708ef19c8ce1efacee743ba8ddba"
 
 ownership:
   registry_owner: ROLE-CODE-QUALITY-OWNER
@@ -354,7 +354,7 @@ tests:
         status: not_applicable
         reason: This test's complete scope is stated in included_behaviour.
       supported_versions:
-        - 1.0.0-beta.2
+        - 1.0.0-beta.3
       supported_platforms:
         - Windows
         - macOS
@@ -425,7 +425,7 @@ tests:
         - unittest reports the exact failing assertion for a malformed contract.
       expected_failure_mode: Fail closed with a schema or policy-aware validation error.
     environment:
-      code_version: 0.1.0-beta.1
+      code_version: 0.1.0-beta.2
       dependency_versions:
         - PyYAML >= 6
         - jsonschema >= 4.20

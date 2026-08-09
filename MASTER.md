@@ -1,13 +1,13 @@
-# MASTER — Prompt Package Generator Beta 1 workflow
+# MASTER — Prompt Package Generator Beta 2 workflow
 
-Version: `0.1.0-beta.1` (SemVer); Python distribution version: `0.1.0b1`
-(PEP 440). These identifiers name the same Beta 1 release.
+Version: `0.1.0-beta.2` (SemVer); Python distribution version: `0.1.0b2`
+(PEP 440). These identifiers name the same Beta 2 release.
 
 This is the conversational entry point. Give the orchestrator this file, the
 raw user request, and any approved supporting sources.
 
 The approved implementation baseline is
-[`docs/BETA-1-SPEC.md`](docs/BETA-1-SPEC.md). If this file conflicts with that
+[`docs/BETA-2-SPEC.md`](docs/BETA-2-SPEC.md). If this file conflicts with that
 baseline, stop and reconcile the conflict before continuing.
 
 ## Product outcome
@@ -122,7 +122,7 @@ Use UTF-8 without a byte-order mark and LF line endings.
 
 Write IDs as `sha256:` followed by 64 lowercase hexadecimal characters.
 
-The Beta 1 canonical JSON procedure is RFC 8785. Reject duplicate object keys,
+The Beta 2 canonical JSON procedure is RFC 8785. Reject duplicate object keys,
 non-finite numbers, and invalid Unicode before canonicalization. Hash the exact
 RFC 8785 bytes without a byte-order mark or trailing newline.
 
@@ -193,7 +193,7 @@ Never attach a stale vote, receipt, exception, or approval to changed content.
    - `not_applicable`;
    - `review_only`; or
    - `change_authorized`;
-   and record the user's concrete applicability reason. Beta 1 does not infer
+   and record the user's concrete applicability reason. Beta 2 does not infer
    semantic code-relatedness from objective prose.
 6. For a code-related package, load the authoritative
    [`policies/code-quality-policy.yaml`](policies/code-quality-policy.yaml),
@@ -261,7 +261,7 @@ Required checks include:
 |---|---|
 | `VAL_PAIR` | Both required package components are present and readable. |
 | `VAL_CANONICAL_JSON` | The complete JSON component is strict JSON and representable by RFC 8785. |
-| `VAL_JSON_SCHEMA` | JSON syntax and Beta 1 schema conformance. |
+| `VAL_JSON_SCHEMA` | JSON syntax and Beta 2 schema conformance. |
 | `VAL_IDENTITY` | Basenames, one objective, execution mode, and the agent budget agree. |
 | `VAL_MARKDOWN_HASH` | Markdown bytes match `markdown.sha256`. |
 | `VAL_MARKDOWN_SECTIONS` | Markdown section markers match the JSON section index. |
@@ -272,7 +272,7 @@ Required checks include:
 | `VAL_TRACEABILITY` | Every approved requirement resolves through all four required layers. |
 | `VAL_COMPLETION` | The register is approved, material gaps are closed, and assumptions are approved. |
 
-Beta 1 permits exceptions only for `VAL_COMPLETION`, `VAL_INPUT_DIGEST`, and
+Beta 2 permits exceptions only for `VAL_COMPLETION`, `VAL_INPUT_DIGEST`, and
 `VAL_TRACEABILITY`. All other required checks are structural or integrity
 gates and are non-exceptionable.
 
@@ -290,7 +290,7 @@ failed check cannot be excepted by relabeling it.
 Exceptions remain external, revision-bound evidence. A valid exception can
 mark an evaluated mandatory check `excepted` and allow the receipt aggregate
 status `passed_with_exceptions`; it never changes that check to `passed`.
-An exception targeting any ID outside the explicit Beta 1 eligibility set is
+An exception targeting any ID outside the explicit Beta 2 eligibility set is
 invalid. Loading, schema conformance, RFC 8785 canonicalization, embedded
 schemas, identity, synchronization, assembly pointers, code-policy integrity,
 variable resolution, and deterministic assembly are non-exceptionable.
@@ -320,7 +320,7 @@ After approval:
 6. roll back or leave staging unpublished if publication or verification fails.
 
 If all-or-none publication cannot be guaranteed, stop before final publication.
-The Beta 1 CLI implements this final operation as
+The Beta 2 CLI implements this final operation as
 `promptgen publish <package> <existing-destination-root> [--var NAME=VALUE]
 [--exceptions FILE]`. Publication always uses the bundled authoritative Prompt
 Package schema and code-quality policy; it does not accept authoring-time
@@ -342,6 +342,8 @@ For every code-related package:
   `SEC_CODE_QUALITY` as the final section at the end of the prompt;
 - include the complete user-approved `clean_code` standard from the
   authoritative policy without omission;
+- include the complete `agent_collaboration` contract and its required
+  **Agent Collaboration and Review** section;
 - require code produced or modified under the prompt to adhere to that
   standard;
 - set `code_policy.mode` to `review_only` or `change_authorized`;
@@ -354,13 +356,21 @@ For every code-related package:
   and reviewers.
 
 For a read-only code review, assess and recommend only. Remediation waits for
-an approved change scope.
+an approved change scope. Inspect target-root `AGENTS.md` and report policy
+gaps or conflicts without editing it.
 
-For an authorized codebase change, require at least one fresh, read-only
-adversarial reviewer that did not implement the change. R2 and R3 work uses a
-different model family when available and adds relevant specialists. Every
-finding must be corrected or explicitly accepted as a documented exception.
-Material corrections are re-reviewed.
+For an authorized codebase change, create or merge the required section in
+target-root `AGENTS.md`, preserving unrelated and stricter instructions,
+avoiding equivalent duplication, and sending genuine conflicts to the user.
+Require one fresh, read-only adversarial reviewer for the complete integrated
+revision. The same reviewer verifies corrections. A second specialist is
+allowed only for genuinely critical work or a recorded expertise gap; more
+than two reviewers requires prior user approval. Every finding must be
+corrected and reverified or explicitly accepted as a documented exception.
+
+The default code-change workflow is:
+
+> Implement → independent review → correct → verify → integrate
 
 ## CLI hand-off
 

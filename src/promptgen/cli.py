@@ -60,7 +60,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="promptgen",
         description=(
             "Scaffold, validate, deterministically assemble, receipt, and atomically "
-            "publish two-file Prompt Packages. Beta 1 makes no model API calls."
+            "publish two-file Prompt Packages. Beta 2 makes no model API calls."
         ),
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")

@@ -1,6 +1,6 @@
 policy:
   id: CQP-001
-  version: 1.0.0-beta.2
+  version: 1.0.0-beta.3
   title: Prompt Package Generator code-quality policy
   status: beta
   source: policies/code-quality-policy.yaml
@@ -58,6 +58,62 @@ scope:
     behavior: Apply the complete policy to implementation and retained evidence.
   review_only:
     behavior: Assess compliance and recommend missing work without implementing changes until the user approves a change scope.
+
+agent_collaboration:
+  title: Agent Collaboration and Review
+  authority: These user-approved rules are mandatory for every code-related Prompt Package.
+  target_file:
+    path: AGENTS.md
+    location: target_repository_root
+    prompt_package_artifact: false
+  mode_application:
+    change_authorized:
+      action: create_or_update
+      requirements:
+        - Create AGENTS.md at the target repository root when it does not exist.
+        - When AGENTS.md exists, merge the required section without deleting or weakening unrelated or stricter instructions.
+        - Do not duplicate an equivalent Agent Collaboration and Review policy.
+        - When instructions genuinely conflict, identify the exact conflict and ask the user to adjudicate instead of resolving it unilaterally.
+    review_only:
+      action: inspect_and_report
+      requirements:
+        - Inspect the target repository root AGENTS.md and report missing, weakened, duplicated, or conflicting requirements.
+        - Do not create, edit, or delete AGENTS.md in review_only mode.
+  definitions:
+    integrated_revision: One candidate change set together with all corrections made in response to its assigned reviewer; identify it by commit hash when available, otherwise by a reproducible snapshot digest.
+    genuinely_critical_work: Work involving security, privacy, safety, destructive or data-loss risk, licensing, or release integrity; record the reason when a second specialist reviewer is assigned.
+    genuine_instruction_conflict: A conflict exists only when both instructions cannot be obeyed simultaneously; overlap alone is not a conflict.
+    read_only_by_default: Another agent needs an explicit ownership transfer or a separate writable branch or worktree before editing work it initially inspected read-only.
+  required_section:
+    heading: Agent Collaboration and Review
+    team_model: Agents MUST work as a connected team rather than as isolated conversations.
+    shared_context_and_workspaces:
+      - Agents MUST be given access to relevant work produced by other agents, including task records, files, diffs, commits, test results, reports, decisions, and unresolved questions.
+      - Cross-agent workspace access MUST be read-only by default.
+      - Multiple agents MUST NOT edit the same workspace or overlapping files concurrently.
+      - Agents that need to experiment independently MUST use separate branches or worktrees.
+      - Agents SHOULD communicate questions, findings, and requests directly to one another when the execution environment supports it.
+      - Important communication, decisions, evidence, and unresolved questions MUST be recorded in durable project files or task records, not only in chat history.
+    independent_review:
+      default_reviewer_count: 1
+      maximum_without_user_approval: 2
+      second_reviewer_allowed_when:
+        - The work is genuinely critical.
+        - The first reviewer records a specific expertise gap.
+      requirements:
+        - Each candidate integrated revision MUST receive one independent review. This means one reviewer for the complete change set, not one reviewer per agent, file, commit, finding, or correction.
+        - The reviewer MUST be independent and MUST NOT have implemented the revision being reviewed.
+        - The reviewer MUST receive the applicable requirements, an exact immutable revision identifier, the changed files or diff, and the relevant test results.
+        - Review findings MUST identify the specific problem, supporting evidence, affected files, and exact revision reviewed.
+        - Findings MUST be returned to the implementation agent for correction.
+        - The same reviewer MUST verify corrections and record the verification result. Corrections within the same review cycle MUST NOT trigger additional independent reviewers.
+        - Integration MUST remain blocked until findings are corrected and reverified, or the user explicitly accepts the unresolved findings.
+        - A second specialist reviewer MAY be assigned only when the work is genuinely critical or the first reviewer records a specific expertise gap.
+        - More than two independent reviewers MUST NOT be assigned without prior user approval.
+    task_takeover:
+      - When one agent takes over another agent's task, the handoff MUST preserve the current revision, completed work, test results, decisions, and unresolved problems.
+      - The receiving agent MUST review that handoff before continuing.
+    default_workflow: Implement → independent review → correct → verify → integrate
 
 clean_code:
   title: Clean Code Rules
@@ -261,19 +317,25 @@ applicability:
 
 reviewer_gate:
   id: GATE-INDEPENDENT-ADVERSARIAL-REVIEW
-  applies_to: Every authorized codebase change.
+  applies_to: Every integrated revision produced by a change_authorized Prompt Package.
   requirements:
-    - Assign at least one fresh, read-only adversarial reviewer that did not implement the change.
-    - Review the complete change set and all retained implementation and validation evidence.
+    - Assign one fresh, read-only adversarial reviewer that did not implement the integrated revision.
+    - Treat the candidate change set and its review-driven corrections as one review cycle rather than creating a new reviewer for each agent, file, commit, finding, or correction.
+    - Review the complete integrated revision and all retained implementation and validation evidence.
     - Make the reviewer's findings, feedback, and recommendations visible to the user.
-    - Block completion until every finding is corrected or explicitly accepted by the user as a documented exception.
-    - Send every material correction through independent re-review.
-    - For R2 Material and R3 Critical work, use a different model family when available and add applicable security, privacy, architecture, operations, or domain specialists.
+    - Return findings to the implementation agent, then require the same reviewer to verify corrections and record the result.
+    - Block integration until every finding is corrected and reverified or explicitly accepted by the user as a documented exception.
+    - Assign a second specialist reviewer only for genuinely critical work or when the first reviewer records a specific expertise gap, and record the reason.
+    - Do not assign more than two independent reviewers without prior user approval.
+    - For R2 Material and R3 Critical work, use a different model family for the assigned reviewer when available; this preference does not require another reviewer.
   independence:
     implementer_must_differ_from_reviewer: true
     reviewer_must_be_fresh: true
     reviewer_is_read_only: true
     panel_agents_may_delegate: false
+    default_reviewer_count: 1
+    same_reviewer_verifies_corrections: true
+    maximum_without_user_approval: 2
   finding_dispositions:
     - corrected
     - user_accepted_exception

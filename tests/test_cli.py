@@ -86,7 +86,7 @@ class PromptgenCliTests(unittest.TestCase):
         markdown_bytes = markdown_path.read_bytes()
         self.assertEqual(canonical_json_bytes(package), raw_json)
         self.assertFalse(raw_json.endswith(b"\n"))
-        self.assertEqual("0.1.0-beta.1", package["schema_version"])
+        self.assertEqual("0.1.0-beta.2", package["schema_version"])
         self.assertIn("VAL_CANONICAL_JSON", package["validation"]["required_check_ids"])
         self.assertEqual(
             list(EXCEPTION_ELIGIBLE_CHECK_IDS),
@@ -124,7 +124,7 @@ class PromptgenCliTests(unittest.TestCase):
                 encoding="utf-8"
             )
         )
-        self.assertEqual("0.1.0-beta.1", __version__)
+        self.assertEqual("0.1.0-beta.2", __version__)
         self.assertEqual(__version__.replace("-beta.", "b"), __distribution_version__)
         self.assertEqual(__distribution_version__, project["project"]["version"])
 
@@ -817,10 +817,22 @@ class PromptgenCliTests(unittest.TestCase):
         )
         self.assertEqual("review_only", policy["mode"])
         self.assertEqual("CQP-001", policy["policy_id"])
-        self.assertEqual("1.0.0-beta.2", policy["source"]["version"])
+        self.assertEqual("1.0.0-beta.3", policy["source"]["version"])
         self.assertEqual(authoritative_policy, policy["resolved"])
         self.assertEqual(15, len(policy["resolved"]["clean_code"]["core_rules"]))
-        self.assertEqual(canonical_sha256(policy["resolved"]), policy["source"]["sha256"])
+        collaboration = policy["resolved"]["agent_collaboration"]
+        self.assertEqual("AGENTS.md", collaboration["target_file"]["path"])
+        self.assertFalse(collaboration["target_file"]["prompt_package_artifact"])
+        self.assertEqual(
+            "Implement → independent review → correct → verify → integrate",
+            collaboration["required_section"]["default_workflow"],
+        )
+        review_contract = collaboration["required_section"]["independent_review"]
+        self.assertEqual(1, review_contract["default_reviewer_count"])
+        self.assertEqual(2, review_contract["maximum_without_user_approval"])
+        self.assertEqual(
+            canonical_sha256(policy["resolved"]), policy["source"]["sha256"]
+        )
         invalid_clean_code = deepcopy(package)
         invalid_clean_code["code_policy"]["resolved"]["clean_code"] = None
         schema_errors = validate_json_schema(
@@ -831,12 +843,42 @@ class PromptgenCliTests(unittest.TestCase):
             any("/code_policy/resolved/clean_code" in error for error in schema_errors),
             schema_errors,
         )
+        invalid_collaboration = deepcopy(package)
+        invalid_collaboration["code_policy"]["resolved"]["agent_collaboration"] = None
+        collaboration_errors = validate_json_schema(
+            invalid_collaboration,
+            load_schema(bundled_schema_path()),
+        )
+        self.assertTrue(
+            any(
+                "/code_policy/resolved/agent_collaboration" in error
+                for error in collaboration_errors
+            ),
+            collaboration_errors,
+        )
         markdown = base.with_suffix(".md").read_text(encoding="utf-8")
         self.assertEqual(
             "[ID: SEC_CODE_QUALITY]",
             [line for line in markdown.splitlines() if line.startswith("[ID: ")][-1],
         )
         self.assertIn("must adhere to the complete\nClean Code Rules", markdown)
+        self.assertIn(
+            "In review_only mode, you MUST inspect the target repository root "
+            "AGENTS.md",
+            markdown,
+        )
+        self.assertIn("You MUST NOT create, edit, or delete AGENTS.md.", markdown)
+        self.assertIn(
+            "More than two independent reviewers MUST NOT be assigned without prior "
+            "user approval.",
+            markdown,
+        )
+        self.assertEqual(
+            ["NC_AGENT_COLLABORATION"],
+            package["traceability"]["requirements"]["REQ_AGENT_COLLABORATION"][
+                "digest_entry_ids"
+            ],
+        )
         self.assertIn("Do not weaken tests merely to make them pass.", markdown)
         self.assertTrue(markdown.endswith("```\n"))
         report = validate_package(resolve_package_paths(base))
@@ -861,6 +903,15 @@ class PromptgenCliTests(unittest.TestCase):
         change_package, _ = read_json(change_base.with_suffix(".json"))
         self.assertEqual("change_authorized", change_package["code_policy"]["mode"])
         change_markdown = change_base.with_suffix(".md").read_text(encoding="utf-8")
+        self.assertIn(
+            "In change_authorized mode, you MUST create or update AGENTS.md at "
+            "the target repository root.",
+            change_markdown,
+        )
+        self.assertIn(
+            "Ask the user to adjudicate any genuine instruction conflict.",
+            change_markdown,
+        )
         change_markdown = (
             change_markdown.rstrip()
             + "\n\n[ID: SEC_AFTER_POLICY]\n"

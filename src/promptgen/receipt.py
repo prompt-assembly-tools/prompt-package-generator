@@ -18,14 +18,14 @@ from .validation import (
     ValidationReport,
 )
 
-RECEIPT_VERSION = "0.1.0-beta.1"
+RECEIPT_VERSION = "0.1.0-beta.2"
 _EXCEPTION_ELIGIBLE_CHECK_ID_SET = frozenset(EXCEPTION_ELIGIBLE_CHECK_IDS)
 
 
 def _raise_if_not_exception_eligible(check_id: str) -> None:
     if check_id not in _EXCEPTION_ELIGIBLE_CHECK_ID_SET:
         raise PromptgenError(
-            f"check {check_id} is not exception-eligible in Beta 1; eligible checks: "
+            f"check {check_id} is not exception-eligible in Beta 2; eligible checks: "
             + ", ".join(EXCEPTION_ELIGIBLE_CHECK_IDS)
         )
 
@@ -192,7 +192,7 @@ def build_receipt(
     created_at: str | None = None,
     schema_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Create the external Beta 1 validation receipt.
+    """Create the external Beta 2 validation receipt.
 
     Assembly can fail when a package check failed. In that case the receipt
     retains a deterministic sentinel assembly object so failed validation can
@@ -230,7 +230,7 @@ def build_receipt(
                 f"cannot be loaded, canonicalized, and assembled: {exc}"
             ) from exc
         assembly = {
-            "format": "promptgen-unassembled/0.1.0-beta.1",
+            "format": "promptgen-unassembled/0.1.0-beta.2",
             "prompt_id": report.package.get("prompt_id"),
             "error": str(exc),
         }

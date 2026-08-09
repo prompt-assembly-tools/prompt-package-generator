@@ -11,8 +11,8 @@ of service, shared learning, and helping others succeed. The project is
 committed to remaining free and open source so its MIT-licensed releases can be
 used, studied, modified, and shared.
 
-Current public beta: `0.1.0-beta.1`. Python distribution metadata uses the
-PEP 440 equivalent `0.1.0b1`; both names identify the same release.
+Current public beta: `0.1.0-beta.2`. Python distribution metadata uses the
+PEP 440 equivalent `0.1.0b2`; both names identify the same release.
 
 A package contains exactly two synchronized artifacts:
 
@@ -23,9 +23,9 @@ A package contains exactly two synchronized artifacts:
 Markdown owns narrative meaning. JSON owns typed structure. Neither silently
 overrides the other.
 
-## Beta 1 scope
+## Beta 2 scope
 
-Beta 1 is both:
+Beta 2 is both:
 
 - a conversational workflow for an AI environment that can run true,
   independent agent contexts; and
@@ -59,7 +59,7 @@ Run `promptgen <command> --help` for command options.
 `promptgen init` creates an editable two-file draft with staged writes and
 best-effort rollback. It requires an explicit code-policy classification so a
 coding prompt cannot silently omit the policy, plus a concrete applicability
-reason. Beta 1 does not infer semantic code-relatedness from objective prose;
+reason. Beta 2 does not infer semantic code-relatedness from objective prose;
 the user-approved classification and reason are the authority. It does not
 claim a crash-atomic two-file transaction.
 `validate` checks schema and semantic rules. `assemble` produces the
@@ -78,7 +78,7 @@ It refuses an existing final directory and stops if the destination cannot
 provide the required rename semantics.
 
 `--exceptions FILE` supplies external, revision-bound approval evidence. Valid
-exceptions can produce the aggregate status `passed_with_exceptions`. Beta 1
+exceptions can produce the aggregate status `passed_with_exceptions`. Beta 2
 allows exceptions only for `VAL_COMPLETION`, `VAL_INPUT_DIGEST`, and
 `VAL_TRACEABILITY`. Every structural, synchronization, schema,
 canonicalization, identity, assembly-pointer, embedded-schema, and code-policy
@@ -226,7 +226,7 @@ atomic slot reservation and release, bounded retry checkpoints, and
 evidence-backed completion. Capacity delays work; it never removes required
 work.
 
-Beta 1 does not claim runtime enforcement that the environment cannot
+Beta 2 does not claim runtime enforcement that the environment cannot
 demonstrate. SHA-256 identifiers bind content and evidence; they do not prove
 who authorized an action.
 
@@ -245,15 +245,26 @@ modified under the prompt must adhere to them; a read-only review assesses and
 reports deviations without changing code. The installed bundled copy is the
 runtime authority and must match this authoring source byte-for-byte.
 
+The same final policy requires the prompt executor to maintain an
+`AGENTS.md` file at the target repository root. In `change_authorized` mode,
+the executor creates or merges the required **Agent Collaboration and Review**
+section while preserving unrelated and stricter instructions and avoiding an
+equivalent duplicate. Genuine conflicts go to the user. In `review_only`
+mode, the executor inspects and reports gaps but must not edit the file.
+`AGENTS.md` belongs to the target repository and is never a third Prompt
+Package artifact.
+
 Use `code_policy.mode: review_only` for a read-only code review: assess
 compliance and recommend missing work, but do not implement changes until the
 user approves a change scope. Use `change_authorized` only when the package
 actually authorizes changes.
 
-Every authorized codebase change receives at least one fresh, read-only
-adversarial review by an agent that did not implement the change. Material
-corrections are reviewed again. Completion is blocked until each finding is
-corrected or the user explicitly accepts it as a documented exception.
+Each integrated revision receives one fresh, read-only adversarial review by
+an agent that did not implement it. The same reviewer verifies corrections in
+that review cycle. A second specialist is allowed only for genuinely critical
+work or a recorded expertise gap; more than two reviewers requires prior user
+approval. Integration remains blocked until each finding is corrected and
+reverified or the user explicitly accepts it as a documented exception.
 
 See [`CODE_REVIEW_PROTOCOL.md`](CODE_REVIEW_PROTOCOL.md) and
 [`AGENT_PROTOCOL.md`](AGENT_PROTOCOL.md).
@@ -267,9 +278,10 @@ See [`CODE_REVIEW_PROTOCOL.md`](CODE_REVIEW_PROTOCOL.md) and
 | [`A2.md`](A2.md) | Four-expert revision review, voting, and adjudication. |
 | [`AGENT_PROTOCOL.md`](AGENT_PROTOCOL.md) | Delegation, evidence, risk, and change-control rules. |
 | [`CODE_REVIEW_PROTOCOL.md`](CODE_REVIEW_PROTOCOL.md) | Read-only review and approved remediation workflow. |
-| [`PROMPT_PACKAGE_SCHEMA.json`](PROMPT_PACKAGE_SCHEMA.json) | Beta 1 JSON component and evidence schemas. |
-| [`docs/BETA-1-SPEC.md`](docs/BETA-1-SPEC.md) | Approved Beta 1 implementation baseline. |
-| [`docs/RELEASE.md`](docs/RELEASE.md) | Clean-history Beta 1 release gates and verification. |
+| [`PROMPT_PACKAGE_SCHEMA.json`](PROMPT_PACKAGE_SCHEMA.json) | Beta 2 JSON component and evidence schemas. |
+| [`docs/BETA-2-SPEC.md`](docs/BETA-2-SPEC.md) | Approved Beta 2 implementation baseline and Beta 1 compatibility boundary. |
+| [`docs/BETA-1-SPEC.md`](docs/BETA-1-SPEC.md) | Historical Beta 1 implementation baseline. |
+| [`docs/RELEASE.md`](docs/RELEASE.md) | Clean-lineage beta release gates and verification. |
 | [`policies/code-quality-policy.yaml`](policies/code-quality-policy.yaml) | Versioned code-quality policy embedded in applicable packages. |
 | [`schemas/test-registry.schema.json`](schemas/test-registry.schema.json) | Per-test metadata and exclusion contract. |
 | [`examples/`](examples/) | Validated Prompt Package and test-registry examples. |
@@ -280,12 +292,11 @@ See [`CODE_REVIEW_PROTOCOL.md`](CODE_REVIEW_PROTOCOL.md) and
 The product name is **Prompt Package Generator**, the repository name is
 `prompt-package-generator`, and the CLI is `promptgen`.
 
-Beta 1 uses the MIT License with the neutral contributor notice. Earlier public
-versions were distributed under GPLv3; rights already granted for those
-versions are unaffected.
+Beta 1 and Beta 2 use the MIT License with the neutral contributor notice.
+Earlier public versions were distributed under GPLv3; rights already granted
+for those versions are unaffected.
 
-Release SemVer `0.1.0-beta.1` (Python distribution version `0.1.0b1`) is the
-first public beta. It was prepared in a private neutral-organization repository
-with a clean, depersonalized history, verified from a fresh clone, and made
-public only after explicit user approval. Beta 1 is distributed through its
-GitHub release and is not published to PyPI.
+Release SemVer `0.1.0-beta.2` (Python distribution version `0.1.0b2`) adds the
+mandatory target-repository collaboration contract and bounded independent
+review cycle. The clean, depersonalized Beta 1 lineage remains intact. Beta 2
+is distributed through its public GitHub release and is not published to PyPI.

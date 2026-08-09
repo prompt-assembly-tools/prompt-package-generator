@@ -1,6 +1,6 @@
 # Operating protocol — code review and approved remediation
 
-Version: `0.1.0-beta.1`
+Version: `0.1.0-beta.2`
 
 Use this protocol when a Final Prompt Package has `code_policy.mode` set to
 `review_only` or `change_authorized`.
@@ -15,13 +15,18 @@ security, exceptions, and completion.
 Assess the codebase and its evidence against the approved requirements and
 embedded code-quality policy. Report findings and recommendations. Do not
 modify code, tests, dependencies, configuration, infrastructure, migrations,
-or deployment artifacts until the user approves a change scope.
+or deployment artifacts until the user approves a change scope. Inspect the
+target repository root `AGENTS.md` and report policy gaps or conflicts, but do
+not create, edit, or delete that file.
 
 ### Change-authorized
 
-Implement only the approved scope. Verify it, then send the complete change set
-to at least one fresh, read-only adversarial reviewer that did not implement
-the change. Material corrections are reviewed again.
+Implement only the approved scope. Create or merge the required **Agent
+Collaboration and Review** section in target-root `AGENTS.md`, preserving
+unrelated and stricter instructions and avoiding equivalent duplication. Send
+genuine conflicts to the user. Verify the implementation, then send the
+complete integrated revision to one fresh, read-only adversarial reviewer that
+did not implement it. The same reviewer verifies corrections.
 
 ## Required review brief
 
@@ -38,8 +43,9 @@ The Prompt Package and assembled request must define:
 - supported environments;
 - threat and privacy scope;
 - allowed tools and network access;
-- baseline build, test, lint, and scan commands; and
-- code-policy source, ID, version, digest, and resolved content.
+- baseline build, test, lint, and scan commands;
+- code-policy source, ID, version, digest, and resolved content; and
+- the current target-root `AGENTS.md` state, or confirmation that it is absent.
 
 Missing material information produces a clarification gate, not a guessed
 default.
@@ -52,17 +58,19 @@ The authoritative source is
 Before review:
 
 1. require policy ID `CQP-001`;
-2. require version `1.0.0-beta.2`;
+2. require version `1.0.0-beta.3`;
 3. parse the resolved YAML object;
 4. canonicalize it according to RFC 8785;
 5. verify its SHA-256 against `code_policy.source.sha256`;
-6. verify the JSON component’s `code_policy.resolved` is equal to that parsed
-   object; and
+6. verify the JSON component's `code_policy.resolved` is equal to that parsed
+   object;
 7. verify Markdown section `SEC_CODE_QUALITY` embeds the same resolved policy
-   and metadata as the final section at the end of the prompt; and
+   and metadata as the final section at the end of the prompt;
 8. verify the resolved policy includes the complete `clean_code` standard and
    requires changed or produced code to adhere to it, while `review_only`
-   packages require reporting deviations without modifying code.
+   packages require reporting deviations without modifying code; and
+9. verify the resolved policy includes the complete `agent_collaboration`
+   contract and its mode-specific target-root `AGENTS.md` behavior.
 
 Use only the bundled authoritative policy. Reject custom overrides,
 package-local substitutes, or a resolved policy that differs from it.
@@ -116,15 +124,19 @@ Assess the release standard: no known unaccepted defects or vulnerabilities
 within the approved requirements, supported environments, threat model, and
 privacy scope.
 
-## Stage 2 — independent review
+## Stage 2 — scoped assessment
 
-Use the smallest bounded reviewer roster that covers the approved scope.
-Reviewers remain read-only.
+For `review_only`, one independent reviewer performs the requested assessment
+and remains read-only. For `change_authorized`, producer contexts perform the
+pre-implementation assessment; do not create another independent reviewer
+solely for this stage. Stage 6 assigns the one reviewer for the complete
+integrated revision and its correction-verification cycle.
 
 R2 and R3 review uses a different model family from the implementer when the
-environment provides one. Add applicable security, privacy, architecture,
-operations, or domain specialists. All delegated contexts share the single
-eight-agent ceiling.
+environment provides one. A second specialist is allowed only for genuinely
+critical work or a specific expertise gap recorded by the first reviewer.
+More than two independent reviewers requires prior user approval. All
+delegated contexts share the single eight-agent ceiling.
 
 Each finding contains:
 
@@ -207,11 +219,12 @@ For each approved remediation:
 Do not weaken CI, remove tests, broaden exclusions, or lower thresholds to make
 checks pass.
 
-## Stage 6 — fresh adversarial review
+## Stage 6 — independent adversarial review and verification
 
-After implementation freezes, give the complete change set and retained
-evidence to at least one fresh, read-only reviewer that did not implement the
-change.
+After implementation freezes, give the complete integrated revision and
+retained evidence to one fresh, read-only reviewer that did not implement the
+change. Give the reviewer the applicable requirements, exact immutable
+revision identifier, changed files or diff, and relevant test results.
 
 The reviewer checks:
 
@@ -228,10 +241,13 @@ The reviewer checks:
 
 Completion is blocked until every finding is:
 
-- corrected and re-reviewed; or
+- corrected and verified by the same reviewer; or
 - explicitly accepted by the user as a narrow, documented exception.
 
-A material correction invalidates the prior review and repeats this stage.
+The implementer makes corrections. The same reviewer verifies them and records
+the result; corrections do not trigger additional independent reviewers.
+
+> Implement → independent review → correct → verify → integrate
 
 ## Final gate
 

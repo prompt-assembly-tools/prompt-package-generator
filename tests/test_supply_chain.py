@@ -112,8 +112,8 @@ class SupplyChainContractTests(unittest.TestCase):
             (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         )["project"]
 
-        self.assertEqual(__version__, "0.1.0-beta.1")
-        self.assertEqual(__distribution_version__, "0.1.0b1")
+        self.assertEqual(__version__, "0.1.0-beta.2")
+        self.assertEqual(__distribution_version__, "0.1.0b2")
         self.assertEqual(project["version"], __distribution_version__)
         self.assertEqual(sbom["bomFormat"], "CycloneDX")
         self.assertEqual(sbom["specVersion"], "1.6")

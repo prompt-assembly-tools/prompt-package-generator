@@ -1,6 +1,6 @@
 # Supply-chain controls
 
-Beta 1 uses a small set of complementary controls. Each control answers a
+Beta 2 uses a small set of complementary controls. Each control answers a
 different question; none is treated as a substitute for independent review.
 
 ## Locked installation inputs
@@ -50,7 +50,7 @@ The manifest is deliberately labelled as an unsigned source-integrity manifest.
 It is not a SLSA provenance attestation, a signature, proof of builder identity,
 or proof that a published artifact came from a particular CI run. A future
 signed release pipeline can add those guarantees without changing the meaning
-of this Beta 1 record.
+of this Beta 2 record.
 
 ## Advisory checks
 
@@ -75,9 +75,9 @@ manual/release gates. A release reviewer should require:
 2. the online advisory job to complete successfully;
 3. lock, SBOM, notice, and source-integrity-manifest agreement;
 4. an independent review of dependency licenses and any reported advisories;
-5. publication from the separately verified, depersonalized release repository
-   described in `docs/BETA-1-SPEC.md`, kept private until explicit
-   public-release approval.
+5. publication from a fresh clone of the verified, depersonalized public
+   release repository described in `docs/BETA-2-SPEC.md`, with no candidate
+   tag or release created before explicit exact-revision approval.
 
 A local pass is evidence for the local environment only. It is not evidence for
-the entire matrix or for the private-before-approval publication boundary.
+the entire matrix or for the exact-revision public-release boundary.

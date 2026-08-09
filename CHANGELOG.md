@@ -2,8 +2,43 @@
 
 All notable project changes are recorded here. The project follows Semantic
 Versioning and identifies prereleases with SemVer prerelease labels. The
-SemVer release `0.1.0-beta.1` is represented in Python distribution metadata by
-its PEP 440 equivalent, `0.1.0b1`.
+SemVer prerelease labels are represented by their PEP 440 equivalents in
+Python distribution metadata.
+
+## [0.1.0-beta.2] - 2026-08-09
+
+### Added
+
+- A mandatory **Agent Collaboration and Review** contract in every
+  code-related Prompt Package.
+- Mode-aware target-root `AGENTS.md` handling: create or merge for
+  `change_authorized`; inspect and report without editing for `review_only`.
+- Requirements for shared evidence, read-only cross-agent inspection by
+  default, non-overlapping write ownership, durable communication, and
+  takeover-safe handoffs.
+- Schema and regression checks that reject an omitted or weakened
+  collaboration contract.
+
+### Changed
+
+- Bounded independent review to one reviewer per integrated revision and its
+  correction cycle, with the same reviewer verifying corrections.
+- Limited a second specialist reviewer to genuinely critical work or a
+  recorded expertise gap; more than two reviewers now requires user approval.
+- Advanced the authoritative code-quality policy to `1.0.0-beta.3`.
+- Advanced the prerelease Prompt Package, channel-bundle, receipt, and expert
+  decision identifiers to `0.1.0-beta.2`. Beta 2 intentionally fails closed
+  on historical Beta 1 identifiers; the archived Beta 1 CLI remains available
+  for Beta 1 packages.
+- Adapted release gates to preserve the neutral public lineage for subsequent
+  prereleases instead of repeating the first private-to-public transition.
+
+### Preserved
+
+- Exactly two Prompt Package artifacts: Markdown and JSON. Target-repository
+  `AGENTS.md` is not part of the package.
+- Provider-neutral, model-API-free operation, local deterministic validation,
+  MIT licensing, and GitHub-only prerelease distribution.
 
 ## [0.1.0-beta.1] - 2026-07-28
 

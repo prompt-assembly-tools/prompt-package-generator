@@ -1,6 +1,6 @@
 """Canonical JSON and SHA-256 helpers.
 
-Beta 1 uses the external :mod:`rfc8785` implementation rather than presenting
+Beta 2 uses the external :mod:`rfc8785` implementation rather than presenting
 ``json.dumps(sort_keys=True)`` as RFC 8785. Hash inputs are therefore portable
 across supported Python versions and operating systems. Human-facing JSON may
 be indented, but every identity and receipt digest is computed from

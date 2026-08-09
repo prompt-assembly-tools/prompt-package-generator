@@ -339,7 +339,7 @@ def assert_policy_embedding_and_reviewer_gates_are_explicit() -> None:
 
     assert policy["policy"] == {
         "id": "CQP-001",
-        "version": "1.0.0-beta.2",
+        "version": "1.0.0-beta.3",
         "title": "Prompt Package Generator code-quality policy",
         "status": "beta",
         "source": "policies/code-quality-policy.yaml",
@@ -368,6 +368,36 @@ def assert_policy_embedding_and_reviewer_gates_are_explicit() -> None:
         "content": "complete_resolved_policy",
         "applies_when": ["review_only", "change_authorized"],
     }
+    collaboration = policy["agent_collaboration"]
+    assert collaboration["target_file"] == {
+        "path": "AGENTS.md",
+        "location": "target_repository_root",
+        "prompt_package_artifact": False,
+    }
+    assert collaboration["mode_application"]["change_authorized"]["action"] == (
+        "create_or_update"
+    )
+    assert collaboration["mode_application"]["review_only"]["action"] == (
+        "inspect_and_report"
+    )
+    required_section = collaboration["required_section"]
+    assert required_section["default_workflow"] == (
+        "Implement → independent review → correct → verify → integrate"
+    )
+    assert required_section["independent_review"]["default_reviewer_count"] == 1
+    assert required_section["independent_review"][
+        "maximum_without_user_approval"
+    ] == 2
+    review_requirements = required_section["independent_review"]["requirements"]
+    assert any(
+        "same reviewer MUST verify corrections" in item
+        for item in review_requirements
+    )
+    assert any("More than two" in item for item in review_requirements)
+    assert any(
+        "MUST NOT edit the same workspace" in item
+        for item in required_section["shared_context_and_workspaces"]
+    )
     clean_code = policy["clean_code"]
     assert clean_code["title"] == "Clean Code Rules"
     assert clean_code["authority"] == (
@@ -400,6 +430,9 @@ def assert_policy_embedding_and_reviewer_gates_are_explicit() -> None:
         "reviewer_must_be_fresh": True,
         "reviewer_is_read_only": True,
         "panel_agents_may_delegate": False,
+        "default_reviewer_count": 1,
+        "same_reviewer_verifies_corrections": True,
+        "maximum_without_user_approval": 2,
     }
     assert gate["completion_blocked_by_open_finding"] is True
     assert gate["finding_dispositions"] == [

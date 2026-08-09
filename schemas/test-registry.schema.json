@@ -241,7 +241,7 @@
           "const": "CQP-001"
         },
         "version": {
-          "const": "1.0.0-beta.2"
+          "const": "1.0.0-beta.3"
         },
         "sha256": {
           "$ref": "#/$defs/sha256"

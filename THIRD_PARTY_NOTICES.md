@@ -1,6 +1,6 @@
 # Third-party notices
 
-Prompt Package Generator's resolved Beta 1 runtime dependency set is recorded
+Prompt Package Generator's resolved Beta 2 runtime dependency set is recorded
 below. Versions come from `requirements/runtime.lock`; the machine-readable
 component and dependency graph is `supply-chain/runtime.cdx.json`.
 

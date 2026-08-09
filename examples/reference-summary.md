@@ -1,4 +1,4 @@
-# Reference Summary Prompt
+# Reference summary
 
 [ID: SEC_ROLE]
 ## Role

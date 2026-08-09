@@ -220,7 +220,7 @@ def _build_assembly_unchecked(
         structured_context[pointer] = deepcopy(resolve_json_pointer(package, pointer))
 
     return {
-        "format": "promptgen-channel-bundle/0.1.0-beta.1",
+        "format": "promptgen-channel-bundle/0.1.0-beta.2",
         "assembly_spec_version": assembly["spec_version"],
         "prompt_id": package["prompt_id"],
         "package_version": package["package_version"],
@@ -250,7 +250,7 @@ def build_assembly(
     variable_assignments: list[str] | None = None,
     excepted_check_ids: set[str] | None = None,
 ) -> dict[str, Any]:
-    """Build the fixed Beta 1 provider-neutral channel bundle.
+    """Build the fixed Beta 2 provider-neutral channel bundle.
 
     Receipt generation may identify failed checks that have exact-revision
     user-approved exceptions. Those check IDs can pass this validation gate,
